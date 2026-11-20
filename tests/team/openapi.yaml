@@ -1,0 +1,485 @@
+openapi: 3.0.3
+info:
+  title: django-helpdesk REST API
+  description: OpenAPI 3.0.3 specification for django-helpdesk REST API endpoints.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+security:
+  - BasicAuth: []
+paths:
+  /api/tickets/:
+    get:
+      summary: List tickets
+      description: List tickets accessible to staff users. Supports pagination.
+      operationId: listTickets
+      tags:
+        - Tickets
+      parameters:
+        - name: page
+          in: query
+          description: A page number within the paginated result set.
+          required: false
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          description: Number of results to return per page.
+          required: false
+          schema:
+            type: integer
+        - name: status
+          in: query
+          description: Filter tickets by status (e.g. Open, Resolved or 1,3).
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated list of tickets returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTicketList'
+        '400':
+          description: Bad request or invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication credentials were not provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied (staff only).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      summary: Create ticket
+      description: Create a new ticket (staff only).
+      operationId: createTicket
+      tags:
+        - Tickets
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketCreate'
+      responses:
+        '201':
+          description: Ticket created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          description: Validation error or missing required fields.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication credentials were not provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied (staff only).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Referenced queue or resource not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/tickets/{id}/:
+    get:
+      summary: Retrieve ticket
+      description: Retrieve details of a specific ticket by ID (staff only).
+      operationId: retrieveTicket
+      tags:
+        - Tickets
+      parameters:
+        - name: id
+          in: path
+          description: A unique integer value identifying this ticket.
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Ticket details returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          description: Bad request or invalid ID supplied.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication credentials were not provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied (staff only).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Ticket with the specified ID was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    patch:
+      summary: Partial update ticket
+      description: Update one or more fields of an existing ticket (staff only).
+      operationId: patchTicket
+      tags:
+        - Tickets
+      parameters:
+        - name: id
+          in: path
+          description: A unique integer value identifying this ticket.
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketUpdate'
+      responses:
+        '200':
+          description: Ticket updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          description: Invalid data supplied or choice validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication credentials were not provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied (staff only).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Ticket with the specified ID was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/user_tickets/:
+    get:
+      summary: List own tickets
+      description: List tickets submitted by the authenticated user. Accessible to any authenticated user.
+      operationId: listUserTickets
+      tags:
+        - User Tickets
+      parameters:
+        - name: page
+          in: query
+          description: A page number within the paginated result set.
+          required: false
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          description: Number of results to return per page.
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginated list of user tickets returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTicketList'
+        '400':
+          description: Bad request or invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication credentials were not provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/followups/:
+    post:
+      summary: Create followup
+      description: Create a followup comment or status change on an existing ticket (staff only).
+      operationId: createFollowUp
+      tags:
+        - FollowUps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowUpCreate'
+      responses:
+        '201':
+          description: Followup created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowUp'
+        '400':
+          description: Missing required fields or validation failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication credentials were not provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied (staff only).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Referenced ticket not found or inaccessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+
+  schemas:
+    Ticket:
+      type: object
+      required:
+        - id
+        - title
+        - queue
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 5
+        status:
+          type: integer
+          enum: [1, 2, 3, 4, 5]
+        queue:
+          type: integer
+        submitter_email:
+          type: string
+          format: email
+        due_date:
+          type: string
+          format: date-time
+        assigned_to:
+          type: integer
+          nullable: true
+        resolution:
+          type: string
+          nullable: true
+        on_hold:
+          type: boolean
+        merged_to:
+          type: integer
+          nullable: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+
+    TicketCreate:
+      type: object
+      required:
+        - queue
+        - title
+        - description
+      properties:
+        queue:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 5
+        submitter_email:
+          type: string
+          format: email
+        due_date:
+          type: string
+          format: date-time
+        assigned_to:
+          type: integer
+          nullable: true
+
+    TicketUpdate:
+      type: object
+      properties:
+        queue:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 5
+        status:
+          type: integer
+          enum: [1, 2, 3, 4, 5]
+        submitter_email:
+          type: string
+          format: email
+        due_date:
+          type: string
+          format: date-time
+        assigned_to:
+          type: integer
+          nullable: true
+        resolution:
+          type: string
+          nullable: true
+        on_hold:
+          type: boolean
+        merged_to:
+          type: integer
+          nullable: true
+
+    FollowUp:
+      type: object
+      required:
+        - id
+        - ticket
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        ticket:
+          type: integer
+        comment:
+          type: string
+        new_status:
+          type: integer
+          enum: [1, 2, 3, 4, 5]
+          nullable: true
+        date:
+          type: string
+          format: date-time
+          readOnly: true
+
+    FollowUpCreate:
+      type: object
+      required:
+        - ticket
+      properties:
+        ticket:
+          type: integer
+        comment:
+          type: string
+        new_status:
+          type: integer
+          enum: [1, 2, 3, 4, 5]
+          nullable: true
+
+    PaginatedTicketList:
+      type: object
+      required:
+        - count
+        - results
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ticket'
+
+    ErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: string
