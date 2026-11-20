@@ -34,6 +34,14 @@ paths:
           required: false
           schema:
             type: string
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            DRF SearchFilter; performs case-insensitive partial match on ticket
+            title and description. Used by tests to locate tickets by unique title.
       responses:
         '200':
           description: Paginated list of tickets returned successfully.
@@ -204,6 +212,74 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Full update of a ticket (staff only)
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketCreate'
+      responses:
+        '200':
+          description: Ticket updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden - non-staff user
+        '404':
+          description: Ticket not found
+
+    delete:
+      summary: Delete a ticket (staff only)
+      security:
+        - basicAuth: []
+      responses:
+        '204':
+          description: Ticket deleted
+        '403':
+          description: Forbidden - non-staff user
+        '404':
+          description: Ticket not found
+
+  /api/users/:
+    post:
+      summary: Create a new user (admin/staff only)
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  minLength: 1
+                password:
+                  type: string
+                  minLength: 1
+                email:
+                  type: string
+                  format: email
+                is_staff:
+                  type: boolean
+                  default: false
+      responses:
+        '201':
+          description: User created
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden - non-staff user
 
   /api/user_tickets/:
     get:
@@ -358,13 +434,15 @@ components:
 
     TicketCreate:
       type: object
-      required:
-        - queue
-        - title
-        - description
+      required: [queue, title]
       properties:
         queue:
           type: integer
+          minimum: 1
+          description: >
+            Foreign-key ID of an existing Queue. DRF PrimaryKeyRelatedField rejects
+            non-existent IDs (0, negative, or unused IDs such as 99999) with HTTP 400.
+            Demo fixtures seed queue IDs 1 through 5.
         title:
           type: string
           minLength: 1
