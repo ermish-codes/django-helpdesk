@@ -1,12 +1,17 @@
 import base64
 import json
+import os
 import pathlib
 import pytest
 import requests
 
 BASE_URL = "http://localhost:8000"
-STAFF_AUTH = ("admin", "Pa33w0rd")
-CUSTOMER_AUTH = ("sam", "Pa33w0rd")
+STAFF_AUTH = (os.environ.get("HELPDESK_STAFF_USER", "admin"), os.environ.get("HELPDESK_STAFF_PASS", ""))
+CUSTOMER_AUTH = (os.environ.get("HELPDESK_CUSTOMER_USER", "sam"), os.environ.get("HELPDESK_CUSTOMER_PASS", ""))
+
+if not os.environ.get("HELPDESK_STAFF_PASS"):
+    pytest.skip("Set HELPDESK_STAFF_PASS to run API tests", allow_module_level=True)
+
 DATA_PATH = pathlib.Path(__file__).parent.parent / "datagen" / "generated_data.json"
 DEFAULT_QUEUE = 1
 
