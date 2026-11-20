@@ -1,0 +1,96 @@
+{
+  "priority": {
+    "ep": {
+      "valid_in_range": {
+        "description": "Valid integer between 1 and 5",
+        "sample": 3,
+        "valid": true
+      },
+      "invalid_below_min": {
+        "description": "Invalid integer strictly less than 1",
+        "sample": 0,
+        "valid": false
+      },
+      "invalid_above_max": {
+        "description": "Invalid integer strictly greater than 5",
+        "sample": 6,
+        "valid": false
+      },
+      "invalid_non_integer": {
+        "description": "Invalid non-integer data type",
+        "sample": "not-an-int",
+        "valid": false
+      }
+    },
+    "bva": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6
+    ]
+  },
+  "title": {
+    "ep": {
+      "valid_length": {
+        "description": "Valid string with length between 1 and 200",
+        "sample": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "valid": true
+      },
+      "invalid_empty": {
+        "description": "Invalid string shorter than 1 characters",
+        "sample": "",
+        "valid": false
+      },
+      "invalid_exceeds_max": {
+        "description": "Invalid string longer than 200 characters",
+        "sample": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "valid": false
+      },
+      "invalid_non_string": {
+        "description": "Invalid non-string data type",
+        "sample": 12345,
+        "valid": false
+      }
+    },
+    "bva": [
+      "",
+      "A",
+      "AA",
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    ]
+  },
+  "status": {
+    "ep": {
+      "valid_enum_values": {
+        "description": "Valid status choices in enum [1, 2, 3, 4, 5]",
+        "sample": 1,
+        "valid": true
+      },
+      "invalid_below_min_enum": {
+        "description": "Invalid integer strictly less than min enum 1",
+        "sample": 0,
+        "valid": false
+      },
+      "invalid_above_max_enum": {
+        "description": "Invalid integer strictly greater than max enum 5",
+        "sample": 6,
+        "valid": false
+      },
+      "invalid_non_integer": {
+        "description": "Invalid non-integer status data type",
+        "sample": "open",
+        "valid": false
+      }
+    },
+    "bva": [
+      0,
+      1,
+      5,
+      6
+    ]
+  }
+}
