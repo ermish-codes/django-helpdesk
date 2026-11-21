@@ -1,0 +1,4 @@
+﻿# Ignore generated test reports
+playwright-report/
+test-results/
+package-lock.json
