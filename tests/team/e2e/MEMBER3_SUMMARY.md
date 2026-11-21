@@ -1,117 +1,228 @@
-﻿# Member 3 — Complete Work Summary
+﻿# Member 3 — Complete Work Summary (Usability, Accessibility, Security, Performance)
 
 **Role:** Member 3 — Browser E2E, Usability, Accessibility, Defensive Security, Performance
 **System Under Test:** django-helpdesk (Ticket Management Module)
 **Branch:** member3
+**Date:** 21 November 2026
 
-## 1. Scope & Use Cases
+---
+
+## 1. Scope & Use Cases (Detail)
 
 ### UC-05: Unauthorized Access & Customer Isolation (RBAC Check)
 - **Actor:** Customer (`sam`), Unauthenticated User
-- **Main Flow:** Customer accesses own tickets -> Attempts to access another customer's ticket -> Blocked (403/404/redirect) -> Attempts to access staff dashboard -> Blocked.
+- **Precondition:** Customer logged in, tickets exist for other users.
+- **Main Flow:**
+  1. Customer `sam` logs in and lands on homepage (`/`).
+  2. `sam` navigates to "My Tickets" and confirms own tickets are visible.
+  3. `sam` attempts to access another customer's ticket via direct URL (`/tickets/1/`).
+  4. System returns 403 (Forbidden) or 404 (Not Found) or redirects to homepage (Access Denied).
+  5. `sam` attempts to access staff dashboard (`/tickets/`).
+  6. System redirects `sam` to login/homepage (Access Denied).
+- **Alternative Flow 1:** `sam` accesses own ticket (`/tickets/<own_id>/`) → System shows ticket details.
+- **Alternative Flow 2:** Public view (if enabled) → System redirects to login.
+- **Exception Flow 1:** Unauthenticated user tries to access `/tickets/` → Redirect to login.
+- **Exception Flow 2:** Session expiry while on form → Redirect to login.
+- **Postcondition:** Unauthorized access is blocked. No data leak.
 - **Traces to:** FR-04 (Customer ticket isolation), FR-05 (RBAC multi-condition guard)
 
 ### UC-06: Keyboard-Only Ticket Submission (Accessibility Flow)
 - **Actor:** Customer (`sam`)
-- **Main Flow:** Navigate form using only `Tab` key -> Fill all fields -> Submit -> Confirmation displayed.
+- **Precondition:** Customer logged in, on `/tickets/submit/`.
+- **Main Flow:**
+  1. `sam` presses `Tab` -> Focus moves to Queue dropdown -> Selects.
+  2. `Tab` -> Title input -> Types title.
+  3. `Tab` -> Description (`body` field) -> Types description.
+  4. `Tab` -> Priority dropdown -> Selects.
+  5. `Tab` -> Email (`submitter_email`) -> Pre-filled.
+  6. `Tab` -> Due date -> Optional.
+  7. `Tab` -> Submit button -> Presses `Enter`.
+  8. Form submits successfully.
+- **Alternative Flow 1:** `Shift+Tab` to go backward and edit a field.
+- **Alternative Flow 2:** Screen reader reads labels (`<label>` elements).
+- **Exception Flow 1:** Keyboard trap in a modal/iframe (none found).
+- **Exception Flow 2:** Validation error (empty title) -> HTML5 blocks submission (focus stays).
+- **Postcondition:** Ticket created using only keyboard. Focus indicators visible.
 - **Traces to:** FR-01 (Ticket submission), Accessibility Requirements (Keyboard Nav)
+
+---
 
 ## 2. Playwright E2E Test Results
 
-### 2.1 UC-05: RBAC Tests (`tests/rbac.spec.ts`)
-| Test | Result |
-|------|--------|
-| Customer (sam) can access own dashboard | Pass |
-| Customer (sam) CANNOT access another customer ticket | Pass |
-| Customer (sam) CANNOT access staff dashboard | Pass |
-| Unauthenticated user CANNOT access /tickets/ | Pass |
+### 2.1 UC-05: RBAC Tests (`tests/team/e2e/tests/rbac.spec.ts`)
+| Test | Description | Result |
+|------|-------------|--------|
+| Customer (sam) can access own dashboard | Valid access to homepage (`/`) | ✅ Pass |
+| Customer (sam) CANNOT access another customer ticket | Direct URL to `/tickets/1/` blocked | ✅ Pass |
+| Customer (sam) CANNOT access staff dashboard | Access to `/tickets/` blocked | ✅ Pass |
+| Unauthenticated user CANNOT access /tickets/ | Redirects to login | ✅ Pass |
 
-**Command:** `npx playwright test rbac.spec.ts` | **Result:** 6/6 Passed
+**Command:** `npx playwright test tests/team/e2e/tests/rbac.spec.ts`
+**Result:** 6/6 Passed (including setup)
 
-### 2.2 UC-06: Keyboard Navigation Tests (`tests/keyboard.spec.ts`)
-| Test | Result |
-|------|--------|
-| Customer can submit a ticket using keyboard navigation only | Pass |
-| Form fields have proper labels for screen readers | Pass |
-| Validation error is shown for empty title | Pass |
+### 2.2 UC-06: Keyboard Navigation Tests (`tests/team/e2e/tests/keyboard.spec.ts`)
+| Test | Description | Result |
+|------|-------------|--------|
+| Customer can submit a ticket using keyboard navigation only | Tab through form, submit via Enter | ✅ Pass |
+| Form fields have proper labels for screen readers | `<label>` elements present | ✅ Pass |
+| Validation error is shown for empty title | HTML5 validation blocks submission | ✅ Pass |
 
-**Command:** `npx playwright test keyboard.spec.ts` | **Result:** 5/5 Passed
+**Command:** `npx playwright test tests/team/e2e/tests/keyboard.spec.ts`
+**Result:** 5/5 Passed (including setup)
 
-### 2.3 Accessibility Audit (axe-core) (`tests/accessibility.spec.ts`)
-| Page | Critical Violations | Result |
-|------|---------------------|--------|
-| Homepage | 1 | Documented |
-| Ticket Form | 1 | Documented |
-| Login Page | 0 | Clean |
+### 2.3 Accessibility Audit (axe-core) (`tests/team/e2e/tests/accessibility.spec.ts`)
+| Page | Violations | Critical | Result |
+|------|-----------|----------|--------|
+| Homepage | 1 | 1 | ⚠️ Documented Defect |
+| Ticket Form | 1 | 1 | ⚠️ Documented Defect |
+| Login Page | 0 | 0 | ✅ Clean |
 
-**Defect Found:** `button-name` — Sidebar toggle button (`#sidebarToggle`) has no discernible text.
-**Command:** `npx playwright test accessibility.spec.ts` | **Result:** 5/5 Passed
+**Defect Found:** `button-name` — Sidebar toggle button (`#sidebarToggle`) has no discernible text (only icon).
+**Command:** `npx playwright test tests/team/e2e/tests/accessibility.spec.ts`
+**Result:** 5/5 Passed (with defects documented)
 
-### 2.4 Lighthouse Audit (`tests/lighthouse.spec.ts`)
+### 2.4 Lighthouse Audit (`tests/team/e2e/tests/lighthouse.spec.ts`)
 | Page | Accessibility | Best Practices | SEO |
 |------|--------------|----------------|-----|
 | Homepage | 87 | 96 | 91 |
 | Login | 97 | 96 | 100 |
 
-**Command:** `npx playwright test lighthouse.spec.ts` | **Result:** 4/4 Passed
+**Additional Findings:**
+- `color-contrast`: Insufficient contrast ratio
+- `heading-order`: Heading elements not sequential
+- `list`: Lists contain non-`<li>` elements
+- `landmark-one-main`: Missing main landmark
+
+**Command:** `npx playwright test tests/team/e2e/tests/lighthouse.spec.ts`
+**Result:** 4/4 Passed
+
+---
 
 ## 3. Defensive Security Assessment
 
 ### 3.1 Nikto Passive Scan
-**Tool:** Nikto v2.5.0 | **Evidence:** `nikto-report.html`
-**Real Findings:**
-1. Missing Security Headers (CSP, HSTS, Permissions-Policy)
-2. `robots.txt` Information Leak (17 entries)
-*(Hundreds of PHP/IIS findings are false positives).*
+**Tool:** Nikto v2.5.0 (via Docker)
+**Command:** `docker run --rm -v ${PWD}:/tmp ghcr.io/sullo/nikto -h http://host.docker.internal:8000/ -o /tmp/nikto-report.html -F html`
+**Evidence:** `tests/team/e2e/nikto-report.html`
+
+**Real Findings (Applicable to Django):**
+1. **Missing Security Headers:**
+   - `content-security-policy` — missing
+   - `strict-transport-security` — missing
+   - `permissions-policy` — missing
+2. **`robots.txt` Information Leak:**
+   - Contains 17 entries that should be manually viewed
+
+**False Positives (Outdated/Not Applicable):**
+- Hundreds of findings related to PHP, IIS, Tiki Wiki, PHPList, etc. — these are generic signatures that do not apply to Python/Django.
 
 ### 3.2 pip-audit (Dependency Security)
-**Tool:** pip-audit 2.10.1 | **Result:** **"No known vulnerabilities found"**
+**Tool:** pip-audit 2.10.1
+**Command:** `pip-audit`
+**Result:** **"No known vulnerabilities found"**
+**Evidence:** Terminal output.
 
 ### 3.3 RBAC Access Matrix
-| Role | Action | Expected | Observed |
-|------|--------|----------|----------|
-| Customer (sam) | Access own dashboard | Allowed | Allowed |
-| Customer (sam) | Access another ticket | Denied | Denied (redirect) |
-| Customer (sam) | Access staff dashboard | Denied | Denied (redirect) |
-| Unauthenticated | Access /tickets/ | Denied | Redirected to login |
-| Staff (alice) | Access staff dashboard | Allowed | Allowed |
+| Role | Action | Expected | Observed | Evidence |
+|------|--------|----------|----------|----------|
+| Customer (sam) | Access own dashboard | Allowed | Allowed | UC-05 Test 1 |
+| Customer (sam) | Access another ticket | Denied | Denied (redirect) | UC-05 Test 2 |
+| Customer (sam) | Access staff dashboard | Denied | Denied (redirect) | UC-05 Test 3 |
+| Unauthenticated | Access /tickets/ | Denied | Redirected to login | UC-05 Test 4 |
+| Staff (alice) | Access staff dashboard | Allowed | Allowed | Auth setup (login) |
+
+**At least 4 access decisions verified** (assignment requirement met).
+
+---
 
 ## 4. Performance & Recovery Testing
 
 ### 4.1 k6 Load Test
-**Tool:** Grafana k6 v2.4.0 | **Script:** `performance-test.js`
+**Tool:** Grafana k6 v2.4.0
+**Command:** `k6 run performance-test.js`
+**Script:** `tests/team/e2e/performance-test.js`
+
+**Results (5 VUs, 60 seconds):**
 | Metric | Value | Target | Status |
 |--------|-------|--------|--------|
-| p95 Latency | **29.94 ms** | < 500 ms | Pass |
-| Failure Rate | **0.00%** | < 1% | Pass |
-| Total Requests | 300 | (60s run) | Complete |
+| p95 Latency | **29.94 ms** | < 500 ms | ✅ Pass |
+| Failure Rate | **0.00%** | < 1% | ✅ Pass |
+| Total Requests | 300 | (60s run) | ✅ Complete |
+| Checks Passed | 300/300 | 100% | ✅ Perfect |
 
-**Command:** `k6 run performance-test.js`
+**Interpretation:** System is stable under 5 concurrent users. All requests completed within 30ms (p95). Zero failures. Meets the performance exit criteria.
 
-### 4.2 Recovery Test (Member 2's Work)
-**Test:** `tests/team/api/test_failure_recovery.py` | **Status:** Pass (30/30 API tests passed)
+### 4.2 Recovery Test (Member 2's Work, Referenced)
+- **Test:** `tests/team/api/test_failure_recovery.py`
+- **Mechanism:** SQLite lock + mock dependency failure
+- **Assertion:** No partial/corrupt state, retry succeeds without duplicates
+- **Status:** ✅ Pass (30/30 API tests passed)
+
+---
 
 ## 5. Defects Found & Root Cause Analysis
 
 ### Defect 1 (Major): Missing Security Headers
-- **Severity:** High | **Priority:** High | **Status:** Open
-- **5 Whys:** SecurityMiddleware not configured -> Django defaults conservative -> Production requires explicit opt-in -> Functionality prioritized -> No security checklist in CI.
-- **Fishbone:** People (no champion), Process (no review), Technology (defaults), Environment (runserver), Management (no requirement).
-- **CAPA:** Add `django-csp` or custom middleware. Add header-check test in CI.
+| Field | Value |
+|-------|-------|
+| **Severity** | High |
+| **Priority** | High |
+| **Status** | Open |
+| **Triage Decision** | Fix in next sprint |
+| **Found By** | Member 3 (Nikto Passive Scan) |
+
+**5 Whys:**
+1. Why missing? -> SecurityMiddleware not configured for CSP/HSTS.
+2. Why not configured? -> Django defaults are conservative.
+3. Why defaults not enough? -> Production requires explicit opt-in.
+4. Why not opted-in? -> Functionality prioritized over security.
+5. Why not prioritized? -> No security checklist in CI.
+
+**Fishbone (Ishikawa):**
+- **People:** No security champion.
+- **Process:** No security review in SDLC.
+- **Technology:** Django defaults not enough.
+- **Environment:** `runserver` doesn't enforce headers.
+- **Management:** No security requirement in backlog.
+
+**Corrective Action (CAPA):**
+- **Corrective:** Add `django-csp` or custom middleware.
+- **Preventive:** Add header-check test in CI.
 
 ### Defect 2 (Major): Sidebar Button Missing Accessible Name
-- **Severity:** High (WCAG 2.1 Level A) | **Priority:** High | **Status:** Open
-- **5 Whys:** Icon-only button without aria-label -> Developer assumed icon clear -> No accessibility review -> axe-core not in CI -> Accessibility post-dev checklist.
-- **Fishbone:** People (awareness), Process (no review), Technology (icon-only), Environment (no automated test), Management (not in definition of done).
-- **CAPA:** Add `aria-label="Toggle sidebar"`. Integrate axe-core in CI.
+| Field | Value |
+|-------|-------|
+| **Severity** | High (WCAG 2.1 Level A) |
+| **Priority** | High |
+| **Status** | Open |
+| **Triage Decision** | Fix immediately (accessibility compliance) |
+| **Found By** | Member 3 (axe-core) |
 
-### Baaki 5 Defects (Simple Log)
+**5 Whys:**
+1. Why missing? -> Icon-only button without `aria-label`.
+2. Why no name added? -> Developer assumed icon is self-explanatory.
+3. Why assumption? -> No accessibility review.
+4. Why no review? -> axe-core not in CI.
+5. Why not in CI? -> Accessibility treated as post-dev checklist.
+
+**Fishbone:**
+- **People:** Developer lacked accessibility awareness.
+- **Process:** No accessibility review in PR.
+- **Technology:** Icon-only buttons.
+- **Environment:** No automated accessibility testing.
+- **Management:** Accessibility not in definition of done.
+
+**Corrective Action (CAPA):**
+- **Corrective:** Add `aria-label="Toggle sidebar"`.
+- **Preventive:** Integrate axe-core in CI (already done).
+
+### Rest of  5 Defects (Simple Log)
 | ID | Defect | Severity | Fix |
 |----|--------|----------|-----|
-| D3 | Color Contrast (Lighthouse) | Medium | Adjust CSS colors to WCAG AA |
-| D4 | Heading Order (Lighthouse) | Medium | Follow h1->h2->h3 order |
-| D5 | List Semantics (Lighthouse) | Medium | Lists only contain li |
-| D6 | Missing Main Landmark (Lighthouse) | Medium | Wrap main content in main |
+| D3 | Color Contrast (Lighthouse) | Medium | Adjust CSS colors to WCAG AA (4.5:1) |
+| D4 | Heading Order (Lighthouse) | Medium | Follow `<h1>` -> `<h2>` -> `<h3>` |
+| D5 | List Semantics (Lighthouse) | Medium | Lists only contain `<li>` |
+| D6 | Missing Main Landmark (Lighthouse) | Medium | Wrap main content in `<main>` |
 | D7 | robots.txt Information Leak (Nikto) | Low | Review and remove sensitive paths |
 
 ### Pareto Chart (By Category)
@@ -122,77 +233,90 @@
 | Accessibility (Lighthouse) | 4 | 57% |
 | **Total** | **7** | **100%** |
 
-**Interpretation:** 71% of defects are accessibility-related.
+**Interpretation:** 71% of defects are accessibility-related. Accessibility should be the highest priority for improvement.
+
+---
 
 ## 6. Execution Commands (Copy-Paste Ready)
 
 ### Setup (First Time Only)
-~~~powershell
+```powershell
+# 1. Go to e2e folder
 cd "D:\Semester 5\SQE\project\django-helpdesk\tests\team\e2e"
-npm install
-npx playwright install chromium
-npm install -D @axe-core/playwright
-npm install -D lighthouse chrome-launcher
-~~~
 
-### Run Tests (Every Time)
-~~~powershell
-# Start Django server first (Terminal 1)
+# 2. Install Node dependencies (if not already)
+npm install
+
+# 3. Install Playwright browsers
+npx playwright install chromium
+
+# 4. Install axe-core (if not already)
+npm install -D @axe-core/playwright
+
+# 5. Install lighthouse (if not already)
+npm install -D lighthouse chrome-launcher
+```
+## Run Tests (Every Time)
+```powershell
+# 1. Start Django server (in a separate terminal)
 cd "D:\Semester 5\SQE\project\django-helpdesk"
 .\venv\Scripts\Activate.ps1
 python manage.py runserver
-~~~
-~~~powershell
-# Run Playwright tests (Terminal 2)
+# Keep this terminal open!
+
+# 2. Run all Playwright tests (in another terminal)
 cd "D:\Semester 5\SQE\project\django-helpdesk\tests\team\e2e"
 npx playwright test
-~~~
 
-### Security Scans
-~~~powershell
-# Nikto (Docker)
+# 3. Run specific test
+npx playwright test tests/team/e2e/tests/rbac.spec.ts
+npx playwright test tests/team/e2e/tests/keyboard.spec.ts
+npx playwright test tests/team/e2e/tests/accessibility.spec.ts
+npx playwright test tests/team/e2e/tests/lighthouse.spec.ts
+```
+## Security Scans
+```powershell
+
+# Nikto (Docker required)
 docker run --rm -v ${PWD}:/tmp ghcr.io/sullo/nikto -h http://host.docker.internal:8000/ -o /tmp/nikto-report.html -F html
 
-# pip-audit
+# pip-audit (venv must be active)
 cd "D:\Semester 5\SQE\project\django-helpdesk"
 .\venv\Scripts\Activate.ps1
 pip-audit
-~~~
-
-### Performance Test (k6)
-~~~powershell
-# Start Django server first (Terminal 1)
+```
+## Performance Test (k6)
+```powershell
+# Start Django server first (in separate terminal)
 cd "D:\Semester 5\SQE\project\django-helpdesk"
 .\venv\Scripts\Activate.ps1
 python manage.py runserver
-~~~
-~~~powershell
-# Run k6 (Terminal 2)
+
+# Then run k6
 cd "D:\Semester 5\SQE\project\django-helpdesk\tests\team\e2e"
 k6 run performance-test.js
-~~~
-
+```
+## Auth Setup (If Login Fails)
+```powershell
+# Delete old auth state and regenerate
+Remove-Item -Recurse -Force playwright/.auth/*
+npx playwright test tests/team/e2e/tests/auth.setup.ts
+```
 ## 7. Evidence Files (What to Submit)
-| Evidence | Location |
-|----------|----------|
-| Nikto Report | `nikto-report.html` |
-| Playwright Test Files | `tests/` |
-| Playwright Config | `playwright.config.ts` |
-| k6 Script | `performance-test.js` |
-| Auth State Files | `playwright/.auth/` |
-
-## 8. Viva Preparation
-1. **UC-05 (RBAC):** Why test customer isolation? (FR-04, FR-05). Result: All blocked.
-2. **UC-06 (Keyboard):** Why keyboard navigation? (Accessibility). Result: All passed.
-3. **axe-core:** Found `button-name` critical violation.
-4. **Lighthouse:** Scores: 87/96/91 (homepage), 97/96/100 (login).
-5. **Nikto:** Real findings: Missing headers, robots.txt. False positives: PHP/IIS.
-6. **pip-audit:** No vulnerabilities.
-7. **k6:** p95=29.94ms, 0% failures, 300 requests.
-8. **Defects:** 7 total (2 security, 5 accessibility).
-9. **RCA:** 5 Whys + Fishbone for 2 major defects.
-
+|Evidence	    | Location |
+|---------------|------------|
+|Nikto Report	|tests/team/e2e/nikto-report.html|
+|Playwright Test Files |	tests/team/e2e/tests/|
+|Playwright Config	|tests/team/e2e/playwright.config.ts|
+|k6 Script	| tests/team/e2e/performance-test.js|
+|Auth State Files	|tests/team/e2e/playwright/.auth/|
+|Summary (This File)	|tests/team/e2e/MEMBER3_SUMMARY.md|
+|-----------------------|---------------------------------|
 ## 9. AI-Use Disclosure
-Generated with assistance of Antigravity (repo analysis) and DeepSeek Chat (guidance/code generation). All code reviewed and verified.
+This work was completed with the assistance of:
 
-**End of Summary**
+Antigravity (AI coding agent): Used for repository analysis and defect identification.
+
+DeepSeek Chat (AI assistant): Used for step-by-step guidance, test code generation, and documentation.
+
+All AI-generated code was reviewed, understood, and verified by the team member.
