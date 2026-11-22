@@ -23,3 +23,9 @@ setup('authenticate as Staff (alice)', async ({ page }) => {
   await login(page, 'alice', process.env.HELPDESK_STAFF_PASS || 'Pa33w0rd');
   await page.context().storageState({ path: 'playwright/.auth/staff.json' });
 });
+
+setup('authenticate as Staff (bruno)', async ({ page }) => {
+  const brunoPass = process.env.HELPDESK_STAFF_PASS || 'Pa33w0rd';
+  await login(page, 'bruno', brunoPass);
+  await page.context().storageState({ path: 'playwright/.auth/bruno.json' });
+});

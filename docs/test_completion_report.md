@@ -29,6 +29,8 @@ Requirements traceability currently stands at 87.5% full coverage (7 of 8 Functi
 | **Data Generation (EP + 3-Point BVA)** | Unit (Data Generator) | 11 tests parameterized | **PASS** | Spec-driven generator (`tests/team/datagen/generate_test_data.py`) consumed dynamically by `test_ticket_api.py`. |
 | **Defect Documentation Tests** | API / Integration | 2 | **PASS** | Automated tests document existing upstream defects DEF-01 (Issue #1) and DEF-02 (Issue #2) as expected regression anchors. |
 | **Total Automated Tests** | | **30** | **PASS** | **100% pass rate across entire suite against live server.** |
+| Playwright UC-03 (Customer Isolation & History) | Browser E2E (Chromium) | 5 | PASS |
+| Playwright UC-04 (Staff Triage & Queue RBAC) | Browser E2E (Chromium) | 4 | PASS |
 
 ### 2.2 Out of Scope (Not Tested — Justified)
 
@@ -37,7 +39,6 @@ Requirements traceability currently stands at 87.5% full coverage (7 of 8 Functi
 | **White-Box Unit Tests (100% stmt/branch)** | Work package owned by Member 1; test suite and coverage reporting in progress. | Member 1 | Week 2 |
 | **SonarQube Static Analysis** | Work package owned by Member 1; quality profile and scanner setup in progress. | Member 1 | Week 2 |
 | **Mutation Testing (`mutmut`)** | Work package owned by Member 1; mutation configuration targeting models and serializers in progress. | Member 1 | Week 2 |
-| **Playwright UC-03 & UC-04 (Member 2 Use Cases)** | Browser automation scripts pending shared Playwright infrastructure and test scaffolding from Member 3. | Member 2 (depends on M3) | Week 2–3 |
 | **Playwright UC-01 & UC-02 (Member 1 Use Cases)** | Browser automation scripts pending shared Playwright infrastructure and test scaffolding from Member 3. | Member 1 (depends on M3) | Week 2–3 |
 | **Usability & Accessibility (Lighthouse + axe-core)** | Work package owned by Member 3; baseline scans in progress. | Member 3 | Week 2–3 |
 | **Security (OWASP ZAP, RBAC Matrix, `pip-audit`)** | Work package owned by Member 3; dependency audits and DAST scans in progress. | Member 3 | Week 2–3 |
@@ -54,7 +55,7 @@ Requirements traceability currently stands at 87.5% full coverage (7 of 8 Functi
 | :--- | :--- | :---: | :--- |
 | **All 8 FRs verified by automated tests** | 7/8 FULL coverage + FR-05 PARTIAL (documented upstream limitation TB-04). | **LOW** | Documented in `docs/test_basis.md` and traced in `docs/rtm.md`; Web UI E2E test to verify queue isolation in staff portal. |
 | **100% statement and branch coverage** | Measurement pending Member 1 delivery of white-box unit test suite. | **MEDIUM** | Blocks Exit Criterion #1; Member 1 delivery scheduled for Week 2. |
-| **Playwright E2E coverage across all flows** | UC-03 and UC-04 specifications written, but browser automation scripts pending Playwright framework setup. | **HIGH** | Blocks use case evaluation component; Member 3 providing runner scaffolding, Member 2 authoring browser tests immediately following. |
+| **Playwright E2E coverage across all flows** | UC-03/UC-04 authored and passing (9 tests); UC-01/UC-02 (Member 1's UCs) still pending | **LOW** | UC-01/UC-02 will be authored by M1 against the same scaffold |
 | **Performance SLA (p95 $\le$ 500ms @ 5 VUs)** | Not yet measured; k6 test harness not yet executed against baseline. | **MEDIUM** | Blocks Exit Criterion #3; Member 3 performance testing scheduled for Week 3. |
 | **Zero Critical defects open** | Zero Critical defects open ✅; two High defects open (DEF-01, DEF-02). | **LOW** | Both defects accepted with formal CAPA plans and residual risk accepted; documented as known defects. |
 
@@ -97,17 +98,17 @@ Residual risk scores are calculated based on mitigations delivered through autom
 | Risk ID | Risk Description | Orig Score | Mitigations Delivered | Residual L (1–5) | Residual I (1–5) | Residual Score | Verdict |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **PR-01** | API bypasses state machine (`CLOSED -> OPEN` permitted) | 20 | Defect logged (DEF-01), 5-Whys RCA, CAPA defined, automated test anchors current behavior. | 2 | 4 | **8** | **ACCEPTED** |
-| **PR-02** | Customer cannot create ticket via REST API (403) | 12 | Automated API test validates 403; behavior documented as upstream limitation; customer UI flow planned for E2E. | 2 | 3 | **6** | **ACCEPTED** |
+| **PR-02** | Customer cannot create ticket via REST API (403) | 12 | Automated API test validates 403; behavior documented as upstream limitation; customer UI flow planned for E2E. UC-03 Playwright test verifies customer ticket isolation end-to-end. | 1 | 3 | **3** | **ACCEPTED** |
 | **PR-03** | Missing `FollowUp` audit trail on API status change | 15 | Defect logged (DEF-02), 5-Whys RCA, CAPA defined, automated test anchors delta=0. | 2 | 3 | **6** | **ACCEPTED** |
 | **PR-04** | Priority boundary accepts invalid values (< 1 or > 5) | 8 | Automated 3-point BVA tests on [0, 1, 2, 4, 5, 6]; strict 400 rejection verified. | 1 | 3 | **3** | **ACCEPTED** |
 | **PR-05** | Title length validation bypass (empty or > 200 chars) | 6 | Automated BVA tests on [0, 1, 200, 201] characters; strict 400 rejection verified. | 1 | 2 | **2** | **ACCEPTED** |
-| **PR-06** | Customer can access other users' tickets or queues via API | 15 | Strict RBAC tests on `/api/tickets/` (403) and ticket isolation on `/api/user_tickets/` verified. | 1 | 4 | **4** | **ACCEPTED** |
+| **PR-06** | Customer can access other users' tickets or queues via API | 15 | Strict RBAC tests on `/api/tickets/` (403) and ticket isolation on `/api/user_tickets/` verified. UC-03 Exc1 asserts 403/redirect on cross-customer ticket access. | 1 | 4 | **4** | **ACCEPTED** |
 | **PR-07** | Mutation testing reveals weak or false-positive assertions | 12 | Mutation testing pipeline (`mutmut`) pending Member 1 delivery; scheduled Week 2. | 4 | 3 | **12** | **MONITOR** |
 | **PR-08** | SonarQube code quality and coverage fall below gate | 9 | Quality gate and scanner configuration pending Member 1 delivery; scheduled Week 2. | 3 | 3 | **9** | **ACCEPTED** |
 | **PJ-01** | Team member becomes unavailable during project viva | 8 | Cross-training, comprehensive documentation, co-authored test plans, and shared repository assets. | 2 | 3 | **6** | **ACCEPTED** |
 | **PJ-02** | CI pipeline fails on main branch immediately prior to submission | 15 | 100% test pass rate locally (30/30); pre-push checks; GitHub Actions CI workflow pending Member 1. | 3 | 4 | **12** | **MONITOR** |
 
-* **Aggregate Residual Risk Score:** $\sum \text{Residual Scores} = 8 + 6 + 6 + 3 + 2 + 4 + 12 + 9 + 6 + 12 = \mathbf{68}$ (out of a maximum possible 250).
+* **Aggregate Residual Risk Score:** $\sum \text{Residual Scores} = 8 + 3 + 6 + 3 + 2 + 4 + 12 + 9 + 6 + 12 = \mathbf{65}$ (out of a maximum possible 250).
 * **Overall Residual Risk Verdict:** **LOW** ($\le 100$ = Low, 101–200 = Medium, $> 200$ = High).
 
 ---
@@ -116,7 +117,7 @@ Residual risk scores are calculated based on mitigations delivered through autom
 
 ### 6.1 Recommendation
 **HOLD — Do not release.**  
-*Justification:* Two exit criteria remain **PENDING** (Member 1 white-box unit coverage and Member 3 k6 performance SLA), one exit criterion is **NOT MET** (FR-05 queue-scoped RBAC has partial coverage due to an upstream gap), and Playwright E2E browser automation scripts are not yet authored. The recommendation upgrades to **RELEASE WITH MONITORING** once the release conditions in Section 6.3 are met.
+*Justification:* Two exit criteria remain PENDING (M1 coverage and M3 performance SLA), one exit criterion is NOT MET (FR-05 partial coverage), and UC-01/UC-02 (Member 1's use cases) are still pending. Recommendation upgrades to RELEASE WITH MONITORING when section 6.3 conditions are met.
 
 *Decision Logic Applied:*
 * **HOLD** if: Zero Critical defects open, but fewer than 3 exit criteria are MET.
@@ -139,7 +140,7 @@ To transition from **HOLD** to **RELEASE WITH MONITORING** (or full **RELEASE**)
 1. **Member 1:** Deliver white-box unit test suite achieving $\ge 90\%$ statement/branch coverage with SonarQube verification report $\longrightarrow$ flips Criterion #1 to **MET**.
 2. **Member 2:** Add queue-scoped staff RBAC integration test for FR-05 (or formalize instructor waiver for upstream limitation TB-04) $\longrightarrow$ flips Criterion #2 to **MET**.
 3. **Member 3:** Execute k6 load test script at 5 concurrent VUs demonstrating p95 latency $\le 500$ms on ticket updates $\longrightarrow$ flips Criterion #3 to **MET**.
-4. **Member 2 & 3:** Author and execute Playwright browser automation scripts for UC-01 through UC-04 $\longrightarrow$ closes the High-impact deviation in Section 3.1.
+4. [DONE] M2: author Playwright UC-03/UC-04 — completed; 9 tests passing, full regression 24/24, zero DB leaks.
 5. Re-evaluate this report; upon achieving $\ge 3$ MET criteria with zero Critical defects, the release decision will upgrade to **RELEASE WITH MONITORING** (with DEF-01 and DEF-02 monitored under CAPA).
 
 ---
@@ -172,6 +173,9 @@ To transition from **HOLD** to **RELEASE WITH MONITORING** (or full **RELEASE**)
 | **Effort Estimation** | [`docs/estimation.md`](file:///d:/SQE_PROJECT/se3002-helpdesk/docs/estimation.md) | Three-point PERT effort estimation across 8 test engineering work packages. |
 | **Weekly Progress Report** | [`docs/weekly_report_week1.md`](file:///d:/SQE_PROJECT/se3002-helpdesk/docs/weekly_report_week1.md) | Week 1 GQM metric tracking, task completion status, and control actions. |
 | **Setup & Baseline Guide** | [`BASELINE_AND_SETUP.md`](file:///d:/SQE_PROJECT/se3002-helpdesk/BASELINE_AND_SETUP.md) | Reproducible environment configuration, migration steps, and seed reset instructions. |
+| Playwright UC-03 suite | tests/team/e2e/tests/uc03_customer_isolation.spec.ts | 5 tests passing (FR-04) |
+| Playwright UC-04 suite | tests/team/e2e/tests/uc04_staff_dashboard_rbac.spec.ts | 4 tests passing (FR-05, FR-08) |
+| Playwright auth scaffold | tests/team/e2e/tests/auth.setup.ts | 3 roles: sam, alice, bruno |
 
 ---
 

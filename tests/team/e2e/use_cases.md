@@ -145,3 +145,76 @@
 ### Exception Flow 2: Error Focus on Validation Failure
 - **Trigger:** `sam` submits the form with an empty Title.
 - **Outcome:** The page reloads with an inline validation error. The test asserts that focus is automatically moved to the error message (or the invalid Title field) so that screen reader users are immediately aware of the error. The form is not submitted.
+
+---
+
+## UC-03: Customer Views Own Ticket History & Isolation Check (FR-04)
+
+| Field | Details |
+| :--- | :--- |
+| **Use Case ID** | UC-03 |
+| **Title** | Customer Views Own Ticket History & Isolation Check |
+| **Actor** | Customer (`sam`), Unauthenticated User |
+| **Preconditions** | 1. Customer `sam` is authenticated.<br>2. `sam` has at least one OPEN ticket (#136) and one CLOSED ticket (#134).<br>3. Other customers' tickets exist in the system (e.g., ticket #4 submitted by `lucas.moreau`).<br>4. *Architecture Note:* The `/tickets/` endpoint is staff-only by design; customer ticket history is served at `/tickets/my-tickets/` and detail views at `/view/?ticket=<id>&email=<email>`. |
+| **Postconditions** | 1. Customer views only their own submitted tickets.<br>2. No unauthorized ticket data (such as other customers' titles/descriptions) is displayed.<br>3. Read and denied access attempts leave the database state completely unchanged. |
+| **Traces to** | FR-04 (Customer ticket isolation) |
+
+### Main Flow: Customer Lists Own Tickets
+1. Customer `sam` navigates to `/tickets/my-tickets/`.
+2. System queries the customer ticket endpoint (`/api/user_tickets/`) filtered strictly by the authenticated user session.
+3. System renders the interactive tickets table showing only tickets submitted by `sam`.
+4. `sam` confirms only their own tickets appear (e.g., tickets #134, #135, #136). Other users' tickets (e.g., ticket #4) are completely absent.
+5. `sam` clicks a ticket link (`/view/?ticket=136&email=sam.rivera@example.com`).
+6. System displays the ticket details along with public followup history.
+
+### Alternative Flow 1: Filter and View Closed Tickets with Resolution
+- **Trigger:** In the "My Tickets" view (`/tickets/my-tickets/`), `sam` unchecks the "Hide Closed Tickets" filter checkbox.
+- **Outcome:** The table refreshes to include closed tickets (such as #134). `sam` opens the closed ticket detail view and inspects the resolution information.
+
+### Alternative Flow 2: Customer Adds Follow-up Reply to Own Open Ticket
+- **Trigger:** On their own OPEN ticket detail page (`/view/?ticket=136&email=sam.rivera@example.com`), `sam` types a public follow-up comment into the response form and clicks submit.
+- **Outcome:** System appends the new public followup to the ticket history. The comment appears in the followup list, and the ticket status remains OPEN.
+
+### Exception Flow 1: Customer Denied Access to Another User's Ticket URL
+- **Trigger:** Customer `sam` attempts to directly access another customer's ticket (ticket #4 submitted by `lucas.moreau`) via `/tickets/4/` or by tampering with the view parameters (`/view/?ticket=4&email=sam.rivera@example.com` or without Lucas's secret key).
+- **Outcome:** System blocks access (returns HTTP 403/404 or redirects to login/home). The page does not render ticket #4's title ("Agent cannot see tickets of the Website queue") or body. Database state remains unchanged.
+
+### Exception Flow 2: Unauthenticated User Redirected to Login on Ticket Detail
+- **Trigger:** An unauthenticated visitor (no active session cookies) attempts to access a direct ticket URL such as `/tickets/1/` or `/tickets/4/`.
+- **Outcome:** System intercepts the request and redirects the user to `/login/?next=...`. No ticket details or metadata are exposed.
+
+---
+
+## UC-04: Staff Dashboard Triage & Queue-Scoped Access (FR-05, FR-08)
+
+| Field | Details |
+| :--- | :--- |
+| **Use Case ID** | UC-04 |
+| **Title** | Staff Dashboard Triage & Queue-Scoped Access |
+| **Actor** | Staff (`alice`, `bruno`), Customer (`sam`) |
+| **Preconditions** | 1. Staff users `alice` and `bruno` are active in the system.<br>2. Multiple queues exist (Queue 1 "Django Helpdesk", Queue 2 "Some Product", Queue 3 "IT Support", etc.).<br>3. At least one unassigned OPEN ticket exists in Queue 1/2.<br>4. *Upstream Note:* In the baseline demo configuration (`demodesk.config.settings`), `HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION` is disabled by default (see FR-05 PARTIAL in `docs/rtm.md` and `docs/test_basis.md` TB-04). |
+| **Postconditions** | 1. Assigned staff user is correctly updated on `Ticket.assigned_to`.<br>2. Unauthorized customer attempts to access the staff dashboard are blocked without data leakage.<br>3. Database state is preserved and restored upon test completion. |
+| **Traces to** | FR-05 (Staff queue guard), FR-08 (Staff-only dashboard & API enforcement) |
+
+### Main Flow: Staff Dashboard Triage and Self-Assignment ("Take")
+1. Staff member `alice` logs in and navigates to the staff dashboard (`/tickets/` or `/dashboard/`).
+2. System renders the triage interface including queue overviews and unassigned ticket queues.
+3. `alice` locates an unassigned OPEN ticket and opens its detail view (`/tickets/<id>/`).
+4. `alice` clicks the "Take" action link (`?take`) to assign the ticket to herself.
+5. System updates `Ticket.assigned_to` to `alice`, logs a followup record, and updates the assignee badge on the interface.
+
+### Alternative Flow 1: Staff Reassigns Ticket to Another Staff Member
+- **Trigger:** On a ticket assigned to `alice`, `alice` selects another staff member (`bruno`) from the assignee dropdown in the ticket table and submits the change.
+- **Outcome:** System updates `Ticket.assigned_to` to `bruno` (user ID 3) and records the reassignment in the followup audit log.
+
+### Alternative Flow 2: Global Queue Visibility under Default Configuration
+- **Trigger:** Queue permissions remain disabled globally (`HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION = False`, upstream demo baseline).
+- **Outcome:** Staff members (`alice`, `bruno`) can view and triage tickets across all configured queues without per-queue ACL restrictions.
+
+### Exception Flow 1: Queue-Scoped Ticket Access under Demo Configuration (Upstream Limitation)
+- **Trigger:** Staff member `bruno` attempts to view a ticket in Queue 1 (e.g., ticket #1 or #4).
+- **Outcome:** In the demo baseline where per-queue staff permissions are left disabled, `bruno` can open the ticket. The test verifies this documented upstream limitation (FR-05 PARTIAL), asserting ticket accessibility while confirming read-only integrity (no data altered). When per-queue permissions are enabled in production, this flow asserts HTTP 403 denial.
+
+### Exception Flow 2: Non-Staff Customer Denied Access to Staff Dashboard
+- **Trigger:** Customer `sam` (authenticated with customer credentials) attempts to navigate directly to the staff dashboard (`/tickets/`).
+- **Outcome:** System denies access via `@helpdesk_staff_member_required`, redirecting `sam` to `/login/` or returning HTTP 403. No staff triage widgets or internal queues are revealed.
