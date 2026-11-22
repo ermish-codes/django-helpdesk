@@ -13,7 +13,11 @@ from django.contrib.auth import get_user_model
 from django.utils import timezone
 from helpdesk import settings as helpdesk_settings
 from helpdesk.models import FollowUp, Queue, Ticket
-from helpdesk.update_ticket import get_and_set_ticket_status
+from helpdesk.update_ticket import (
+    get_and_set_ticket_status,
+    return_ticketccstring_and_show_subscribe,
+    update_ticket,
+)
 
 User = get_user_model()
 
@@ -188,3 +192,48 @@ def test_allowed_status_flow_unmapped_status_fallback(base_ticket):
     base_ticket.status = 999  # Unmapped status ID
     flow = base_ticket._get_allowed_status_flow()
     assert flow == helpdesk_settings.TICKET_STATUS_CHOICES
+
+
+# ---------------------------------------------------------------------------
+# 4. SUBSCRIBER AND TICKET UPDATE MUTATION KILLERS
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.django_db
+def test_return_ticketccstring_and_show_subscribe_unassigned(queue):
+    """Kills STD-UPDATE_TICKET-008: show_subscribe default True for unaffiliated user."""
+    customer = User.objects.create_user(username="unaffil_user", email="unaffil@example.com")
+    ticket = Ticket.objects.create(title="Sub Test", queue=queue, status=Ticket.OPEN_STATUS, submitter_email="submitter@example.com")
+    cc_str, show_subscribe = return_ticketccstring_and_show_subscribe(customer, ticket)
+    assert show_subscribe is True
+    assert cc_str == ""
+
+
+@pytest.mark.django_db
+def test_return_ticketccstring_and_show_subscribe_assigned_user(queue):
+    """Kills STD-UPDATE_TICKET-015: show_subscribe becomes False when user is assigned."""
+    staff = User.objects.create_user(username="assigned_staff", email="as@example.com", is_staff=True)
+    ticket = Ticket.objects.create(title="Assigned Sub Test", queue=queue, status=Ticket.OPEN_STATUS, assigned_to=staff)
+    cc_str, show_subscribe = return_ticketccstring_and_show_subscribe(staff, ticket)
+    assert show_subscribe is False
+
+
+@pytest.mark.django_db
+def test_update_ticket_function_priority_and_status(queue):
+    """Kills STD-UPDATE_TICKET-050 & STD-UPDATE_TICKET-078: update_ticket mutation killers."""
+    staff = User.objects.create_superuser(username="admin_updater", email="au@example.com", password="pwd")
+    ticket = Ticket.objects.create(title="Update Fn Test", queue=queue, priority=3, status=Ticket.OPEN_STATUS)
+    
+    update_ticket(
+        user=staff,
+        ticket=ticket,
+        title="Admin Updated",
+        comment="Resolving ticket",
+        priority=1,
+        new_status=Ticket.RESOLVED_STATUS,
+    )
+    ticket.refresh_from_db()
+    assert ticket.priority == 1
+    assert ticket.status == Ticket.RESOLVED_STATUS
+    assert ticket.resolution == "Resolving ticket"
+

@@ -58,8 +58,10 @@ src/helpdesk/static/helpdesk/vendor/*
 # Database files
 demodesk/db.sqlite3
 *.sqlite3
+*.sqlite
 *.db
 test.db
+
 
 # Development files
 .vscode/

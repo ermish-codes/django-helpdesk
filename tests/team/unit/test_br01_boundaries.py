@@ -201,3 +201,41 @@ def test_missing_queue_is_rejected():
     form.fields["queue"].choices = []
     assert not form.is_valid()
     assert "queue" in form.errors
+
+
+@pytest.mark.django_db
+def test_user_settings_str_representation():
+    """Kills STD-MODELS-001: Verifies UserSettings.__str__ format."""
+    from django.contrib.auth import get_user_model
+    from helpdesk.models import UserSettings
+    user = get_user_model().objects.create_user(username="settings_user", email="su@example.com")
+    settings = UserSettings.objects.get(user=user)
+    assert str(settings) == f"Preferences for {user}"
+
+
+
+
+@pytest.mark.django_db
+def test_ticket_get_absolute_url(queue):
+    """Kills STD-MODELS-141: Verifies Ticket.get_absolute_url resolution."""
+    ticket = Ticket.objects.create(title="URL Test", queue=queue, status=Ticket.OPEN_STATUS)
+    url = ticket.get_absolute_url()
+    assert url is not None
+    assert str(ticket.id) in url
+
+
+def test_get_markdown_empty_input():
+    """Kills STD-MODELS-001: get_markdown must return empty string for empty input."""
+    from helpdesk.models import get_markdown
+    assert get_markdown("") == ""
+    assert get_markdown(None) == ""
+
+
+def test_ticket_queue_and_id_from_query_helper():
+    """Kills STD-MODELS-141: Ticket.queue_and_id_from_query correctly splits slug and id."""
+    slug, t_id = Ticket.queue_and_id_from_query("support-ops-105")
+    assert slug == "support-ops"
+    assert t_id == "105"
+
+
+
