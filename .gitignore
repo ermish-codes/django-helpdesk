@@ -63,3 +63,21 @@ demodesk/db.sqlite3
 .vscode/
 .cursor/
 .devcontainer/
+
+# Virtual Environment
+venv/
+.venv/
+
+# SonarQube & Coverage
+.scannerwork/
+coverage.xml
+htmlcov/
+.coverage*
+
+# Mutation testing
+.mutmut-cache/
+
+# Local assignment notes & PDF
+context.md
+PDF SQE_Final_Project Fall 2026.pdf
+*.pdf
