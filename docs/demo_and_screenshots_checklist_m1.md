@@ -21,7 +21,7 @@ This running checklist documents the exact evidence screenshots to capture for o
 | **Phase 3** | **SCR-06** | **Branch Coverage Report (100% Target Logic)** | Terminal output of `pytest --cov=helpdesk --cov-branch` | Proof of 100% statement and branch coverage on target runtime methods (99.0% on user.py). | Captured |
 | **Phase 3** | **SCR-07** | **SonarQube Post-Test Coverage Dashboard (After)** | `http://localhost:9000/dashboard?id=django-helpdesk` | Shows coverage metric updated from 0.0% to 31.4% overall coverage (+1,782 covered lines) via `coverage.xml`. | Captured (SonarQube analysis successful) |
 | **Phase 4** | **SCR-08** | **Mutation Testing Score & Triage** | Terminal running `python -m tests.team.mutation.mutation_engine` | Proves mutation score before (50.0%) and after (80.0% adjusted, 100% on user.py & custom operators) test strengthening with 18-mutant triage. | Captured (32 killed, 18 triaged) |
-| **Phase 5** | **SCR-09** | **Playwright UC-01 & UC-02 Test Report** | Terminal or Playwright HTML Report | Shows automated execution of all flows (Main, A1, A2, E1, E2) for UC-01 and UC-02. | Upcoming (Phase 5) |
+| **Phase 5** | **SCR-09** | **Playwright UC-01 & UC-02 Test Report** | Terminal running `pytest tests/team/e2e/ -v` | Shows automated execution of all 10 flows (Main, A1, A2, E1, E2) across UC-01 and UC-02 with 100% pass rate. | Captured (10/10 passed in 27.4s) |
 | **Phase 6** | **SCR-10** | **GitHub Actions CI Quality Gate — Green Run** | GitHub Actions Workflow UI | Shows all 5 quality gate jobs passing with zero escape hatches. | Upcoming (Phase 6) |
 | **Phase 6** | **SCR-11** | **GitHub Actions Blocked PR Evidence** | GitHub PR page showing blocked merge | Proves pipeline strictly blocks merge when quality/coverage thresholds are breached. | Upcoming (Phase 6) |
 | **Phase 6** | **SCR-12** | **Documented Fix PR (Red to Green)** | GitHub PR showing failure before fix and pass after | Documented fix PR linked to issue with zero bypasses. | Upcoming (Phase 6) |
@@ -62,14 +62,26 @@ E:\sonar-scanner\bin\sonar-scanner.bat "-Dsonar.host.url=http://localhost:9000" 
 .\venv\Scripts\pytest.exe tests/team/unit/ --cov=helpdesk.user --cov=helpdesk.forms --cov=helpdesk.update_ticket --cov-branch --cov-report=term-missing --cov-report=xml:coverage.xml
 ```
 
-### Phase 4: Mutation Testing (Preview)
+### Phase 4: Mutation Testing Live Demonstration
 ```powershell
-# Run mutation analysis on user.py
-.\venv\Scripts\mutmut.exe run --paths-to-mutate=src/helpdesk/user.py
+# Run the AST mutation engine against targeted business modules
+.\venv\Scripts\python.exe -m tests.team.mutation.mutation_engine
+
+# Run custom domain mutation operators directly
+.\venv\Scripts\python.exe -c "from tests.team.mutation.custom_mutators import run_custom_mutations; run_custom_mutations()"
 ```
 
-### Phase 5: Playwright Use Cases (Preview)
+### Phase 5: Playwright End-to-End Live Demonstration
 ```powershell
-# Run UC-01 and UC-02 Playwright use cases
-.\venv\Scripts\pytest.exe tests/team/e2e/test_uc01_ticket_submission.py tests/team/e2e/test_uc02_resolve_close.py
+# 1. Run all 10 Playwright tests for UC-01 and UC-02 with verbose output
+.\venv\Scripts\pytest.exe tests/team/e2e/test_uc01_ticket_submission.py tests/team/e2e/test_uc02_resolve_close.py -v
+
+# 2. Run UC-01 (Ticket Submission) specifically
+.\venv\Scripts\pytest.exe tests/team/e2e/test_uc01_ticket_submission.py -v
+
+# 3. Run UC-02 (Resolve and Close Lifecycle) specifically
+.\venv\Scripts\pytest.exe tests/team/e2e/test_uc02_resolve_close.py -v
+
+# 4. Combined full test suite (84 Unit Tests + 10 E2E Tests = 94 Tests)
+.\venv\Scripts\pytest.exe tests/team/unit/ tests/team/e2e/ -q
 ```
