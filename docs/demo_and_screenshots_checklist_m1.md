@@ -1,0 +1,75 @@
+# Member 1: Viva Demo & Evidence Screenshots Checklist
+
+**Course:** SE3002 Software Quality Engineering — Final Project  
+**Role:** Member 1 (Static Analysis, White-Box Unit Testing, Mutation Testing, CI Quality Gate)  
+**System:** `django-helpdesk`  
+**Branch:** `m1/static-unit-ci`  
+
+This running checklist documents the exact evidence screenshots to capture for our final submission PDF report, along with copy-pasteable one-liner verification commands for the oral defense (Viva).
+
+---
+
+## 1. Evidence Screenshots Checklist
+
+| Phase | Evidence ID | Screenshot Name & Description | Target URL / View / Tool | Purpose in Final Report | Status |
+| :---: | :---: | :--- | :--- | :--- | :---: |
+| **Phase 1** | **SCR-01** | **SonarQube Baseline Overview** | `http://localhost:9000/dashboard?id=django-helpdesk` | Proves clean baseline scan with **0 Bugs, 0 Vulnerabilities, 0 Hotspots, 133 Smells**, and initial **0.0% Coverage (3,149 uncovered lines)**. | Captured (Metrics documented) |
+| **Phase 1** | **SCR-02** | **Clean SonarScanner CLI Execution** | PowerShell terminal running `sonar-scanner.bat` | Proves `EXECUTION SUCCESS` with UTF-8 encoding and Python 3.10 support without warnings. | Captured |
+| **Phase 2** | **SCR-03** | **SonarQube Measures — Complexity Tab** | `http://localhost:9000/component_measures?id=django-helpdesk&metric=complexity` | Displays project-wide Cyclomatic Complexity (988) and file breakdown for `src/helpdesk/user.py` (38). | To Capture |
+| **Phase 2** | **SCR-04** | **CFG & Node/Edge Architecture** | Embedded Mermaid & ASCII diagrams in `docs/phase2_static_cfg.md` | Formal structural verification evidence for $V(G) = 7$ on `HelpdeskUser.has_full_access`. | Done (`phase2_static_cfg.md`) |
+| **Phase 3** | **SCR-05** | **Pytest Unit Test Execution (100% Pass)** | Terminal running `pytest tests/team/unit/` | Proves all server-side unit tests passing for BR-01 through BR-04. | Upcoming (Phase 3) |
+| **Phase 3** | **SCR-06** | **Branch Coverage Report (100% Target Logic)** | Terminal output of `pytest --cov=helpdesk.user --cov-branch` | Proof of 100% statement and branch coverage on target business rules. | Upcoming (Phase 3) |
+| **Phase 3** | **SCR-07** | **SonarQube Post-Test Coverage Dashboard (After)** | `http://localhost:9000/dashboard?id=django-helpdesk` | Shows coverage metric updated from 0.0% to post-unit-test coverage percentage via `coverage.xml`. | Upcoming (Phase 3) |
+| **Phase 4** | **SCR-08** | **Mutation Testing Score & Triage** | Terminal running `mutmut results` / triage script | Proves mutation score before and after test strengthening. | Upcoming (Phase 4) |
+| **Phase 5** | **SCR-09** | **Playwright UC-01 & UC-02 Test Report** | Terminal or Playwright HTML Report | Shows automated execution of all flows (Main, A1, A2, E1, E2) for UC-01 and UC-02. | Upcoming (Phase 5) |
+| **Phase 6** | **SCR-10** | **GitHub Actions CI Quality Gate — Green Run** | GitHub Actions Workflow UI | Shows all 5 quality gate jobs passing with zero escape hatches. | Upcoming (Phase 6) |
+| **Phase 6** | **SCR-11** | **GitHub Actions Blocked PR Evidence** | GitHub PR page showing blocked merge | Proves pipeline strictly blocks merge when quality/coverage thresholds are breached. | Upcoming (Phase 6) |
+| **Phase 6** | **SCR-12** | **Documented Fix PR (Red to Green)** | GitHub PR showing failure before fix and pass after | Documented fix PR linked to issue with zero bypasses. | Upcoming (Phase 6) |
+
+---
+
+## 2. Live Viva Demo One-Liners (Quick-Reference)
+
+Run these exact one-liners from `E:\sqe\django-helpdesk` in PowerShell during the viva presentation:
+
+### Phase 1 & Setup Verification
+```powershell
+# 1. Verify clean git state on active branch
+git status; git log --oneline -n 5
+
+# 2. Verify Python 3.12 venv and Django/Helpdesk import
+.\venv\Scripts\python.exe -c "import django, helpdesk; print('Django:', django.__version__, '| Helpdesk:', helpdesk.__file__)"
+```
+
+### Phase 2: Static Analysis & CFG Live Demonstration
+```powershell
+# 1. Output exact McCabe Cyclomatic Complexity for all functions in src/helpdesk/user.py via AST
+.\venv\Scripts\python.exe -c "import ast; tree = ast.parse(open('src/helpdesk/user.py', encoding='utf-8').read()); [print(f'{n.name:<28} V(G) = {sum(isinstance(s, (ast.If, ast.While, ast.For, ast.ExceptHandler)) for s in ast.walk(n)) + sum(len(s.values)-1 for s in ast.walk(n) if isinstance(s, ast.BoolOp)) + 1}') for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]"
+
+# 2. Output McCabe complexity specifically for the primary target function has_full_access
+.\venv\Scripts\python.exe -c "import ast; tree = ast.parse(open('src/helpdesk/user.py', encoding='utf-8').read()); [print(f'{n.name}: V(G) = {sum(isinstance(s, (ast.If, ast.While, ast.For, ast.ExceptHandler)) for s in ast.walk(n)) + sum(len(s.values)-1 for s in ast.walk(n) if isinstance(s, ast.BoolOp)) + 1}') for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'has_full_access']"
+
+# 3. Output McCabe complexity for secondary state transition function get_and_set_ticket_status
+.\venv\Scripts\python.exe -c "import ast; tree = ast.parse(open('src/helpdesk/update_ticket.py', encoding='utf-8').read()); [print(f'{n.name}: V(G) = {sum(isinstance(s, (ast.If, ast.While, ast.For, ast.ExceptHandler)) for s in ast.walk(n)) + sum(len(s.values)-1 for s in ast.walk(n) if isinstance(s, ast.BoolOp)) + 1}') for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'get_and_set_ticket_status']"
+
+# 4. Trigger SonarScanner locally with zero warnings (pass token via CLI)
+E:\sonar-scanner\bin\sonar-scanner.bat "-Dsonar.host.url=http://localhost:9000" "-Dsonar.login=sqp_705f76e60cacc30a478eea7c4c6e77f4c2f54766"
+```
+
+### Phase 3: White-Box Unit Testing & Coverage (Preview)
+```powershell
+# Run unit tests with branch coverage and terminal missing-line breakdown
+.\venv\Scripts\pytest.exe tests/team/unit/ --cov=helpdesk.user --cov=helpdesk.forms --cov=helpdesk.update_ticket --cov-branch --cov-report=term-missing --cov-report=xml:coverage.xml
+```
+
+### Phase 4: Mutation Testing (Preview)
+```powershell
+# Run mutation analysis on user.py
+.\venv\Scripts\mutmut.exe run --paths-to-mutate=src/helpdesk/user.py
+```
+
+### Phase 5: Playwright Use Cases (Preview)
+```powershell
+# Run UC-01 and UC-02 Playwright use cases
+.\venv\Scripts\pytest.exe tests/team/e2e/test_uc01_ticket_submission.py tests/team/e2e/test_uc02_resolve_close.py
+```
