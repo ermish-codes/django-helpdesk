@@ -9,8 +9,8 @@
     "mutated_code": "if self.user.is_superuser: return False",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_superuser_accessible_tickets_q_is_unrestricted",
-    "output_summary": "-14-True-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-15-True-True-True-False-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n9 failed, 26 passed, 1 warning in 7.34s",
-    "duration_s": 10.92
+    "output_summary": "-14-True-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-15-True-True-True-False-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n9 failed, 26 passed, 1 warning in 7.84s",
+    "duration_s": 11.89
   },
   {
     "mutant_id": "CUSTOM-PERM-02",
@@ -22,8 +22,8 @@
     "mutated_code": "if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION: return True",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_accessible_tickets_q_with_per_queue_permission_enabled",
-    "output_summary": "condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items\n8 failed, 27 passed, 1 warning in 6.69s",
-    "duration_s": 10.46
+    "output_summary": "condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items\n8 failed, 27 passed, 1 warning in 7.33s",
+    "duration_s": 11.6
   },
   {
     "mutant_id": "CUSTOM-PERM-03",
@@ -35,8 +35,8 @@
     "mutated_code": "if self.user.is_staff: return False",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-05-False-True-False-False-True]",
-    "output_summary": "_16_combinations[MCC-06-False-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_kbcategory_branches\n5 failed, 30 passed, 1 warning in 6.46s",
-    "duration_s": 9.78
+    "output_summary": "_16_combinations[MCC-06-False-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_kbcategory_branches\n5 failed, 30 passed, 1 warning in 6.53s",
+    "duration_s": 10.67
   },
   {
     "mutant_id": "CUSTOM-PERM-04",
@@ -48,8 +48,8 @@
     "mutated_code": "if not self.user.is_authenticated: return Q()",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty",
-    "output_summary": "lt mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty\n1 failed, 34 passed, 1 warning in 6.43s",
-    "duration_s": 10.03
+    "output_summary": "lt mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty\n1 failed, 34 passed, 1 warning in 5.92s",
+    "duration_s": 9.23
   },
   {
     "mutant_id": "CUSTOM-PERM-05",
@@ -61,8 +61,8 @@
     "mutated_code": "reachable = ~Q(assigned_to=self.user)",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets",
-    "output_summary": "apture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_cannot_access_ticket_assigned_to_none_in_restricted_queue\n2 failed, 33 passed, 1 warning in 5.77s",
-    "duration_s": 8.84
+    "output_summary": "apture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_cannot_access_ticket_assigned_to_none_in_restricted_queue\n2 failed, 33 passed, 1 warning in 6.68s",
+    "duration_s": 9.77
   },
   {
     "mutant_id": "CUSTOM-PERM-06",
@@ -74,8 +74,8 @@
     "mutated_code": "HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION or self.user.has_perm(queue.permission_name)",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-02-False-False-False-True-False]",
-    "output_summary": "condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\n7 failed, 28 passed, 1 warning in 6.85s",
-    "duration_s": 10.26
+    "output_summary": "condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\n7 failed, 28 passed, 1 warning in 5.48s",
+    "duration_s": 8.53
   },
   {
     "mutant_id": "CUSTOM-FLOW-01",
@@ -87,8 +87,8 @@
     "mutated_code": "if new_status == ticket.status:",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "us_when_status_changes_with_existing_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_with_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_without_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n5 failed, 17 passed in 4.28s",
-    "duration_s": 8.05
+    "output_summary": "us_when_status_changes_with_existing_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_with_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_without_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n5 failed, 17 passed in 4.32s",
+    "duration_s": 7.68
   },
   {
     "mutant_id": "CUSTOM-FLOW-02",
@@ -100,8 +100,8 @@
     "mutated_code": "pass",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "E    +  and   4 = Ticket.CLOSED_STATUS\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 4.73s",
-    "duration_s": 7.74
+    "output_summary": "E    +  and   4 = Ticket.CLOSED_STATUS\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 4.79s",
+    "duration_s": 8.09
   },
   {
     "mutant_id": "CUSTOM-FLOW-03",
@@ -113,8 +113,8 @@
     "mutated_code": "if not follow_up.title:",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "ned to agent and Closed\nE     + Closed\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 4.76s",
-    "duration_s": 7.94
+    "output_summary": "ned to agent and Closed\nE     + Closed\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 5.18s",
+    "duration_s": 9.22
   },
   {
     "mutant_id": "CUSTOM-FLOW-04",
@@ -126,8 +126,8 @@
     "mutated_code": "pass",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "a value for field \"id\" before this relationship can be used.\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n2 failed, 20 passed in 4.86s",
-    "duration_s": 7.94
+    "output_summary": "a value for field \"id\" before this relationship can be used.\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n2 failed, 20 passed in 7.88s",
+    "duration_s": 13.28
   },
   {
     "mutant_id": "CUSTOM-BND-01",
@@ -139,8 +139,8 @@
     "mutated_code": "self.title = self.title[:196] + \"...\"",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars",
-    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 4.66s",
-    "duration_s": 8.22
+    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 5.34s",
+    "duration_s": 9.48
   },
   {
     "mutant_id": "CUSTOM-BND-02",
@@ -152,8 +152,8 @@
     "mutated_code": "self.title = self.title[:200] + \"...\"",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars",
-    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 4.54s",
-    "duration_s": 7.98
+    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 6.40s",
+    "duration_s": 10.1
   },
   {
     "mutant_id": "CUSTOM-BND-03",
@@ -165,8 +165,8 @@
     "mutated_code": "if len(self.title) >= 200:",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_preserves_title_under_200_chars",
-    "output_summary": "BBBBBBBBBB...BBBBBBBBBBBBB'\nE     \nE     Skipping 187 identical leading characters in diff, use -v to show\nE     - BBBBBBBBBBBBB\nE     ?           ^^^\nE     + BBBBBBBBBB...\nE     ?           ^^^\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_preserves_title_under_200_chars\n1 failed, 26 passed in 4.72s",
-    "duration_s": 7.8
+    "output_summary": "BBBBBBBBBB...BBBBBBBBBBBBB'\nE     \nE     Skipping 187 identical leading characters in diff, use -v to show\nE     - BBBBBBBBBBBBB\nE     ?           ^^^\nE     + BBBBBBBBBB...\nE     ?           ^^^\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_preserves_title_under_200_chars\n1 failed, 26 passed in 4.63s",
+    "duration_s": 7.72
   },
   {
     "mutant_id": "CUSTOM-BND-04",
@@ -178,475 +178,7 @@
     "mutated_code": "pass",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars",
-    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 5.14s",
-    "duration_s": 8.89
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-001",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 11,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #1",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_huser_from_request_helper",
-    "output_summary": "8 will not have a default mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_huser_from_request_helper\n1 failed, 34 passed, 1 warning in 7.28s",
-    "duration_s": 11.02
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-003",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 28,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #3",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_and_get_queues_filtering",
-    "output_summary": "default mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_and_get_queues_filtering\n1 failed, 34 passed, 1 warning in 6.73s",
-    "duration_s": 10.11
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-005",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 36,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #5",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_and_get_queues_filtering",
-    "output_summary": "msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_and_get_queues_filtering\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n2 failed, 33 passed, 1 warning in 7.19s",
-    "duration_s": 10.08
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-007",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 50,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #7",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items",
-    "output_summary": "efault mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items\n1 failed, 34 passed, 1 warning in 6.83s",
-    "duration_s": 9.71
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-009",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 60,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #9",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution",
-    "output_summary": "ill not have a default mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n1 failed, 34 passed, 1 warning in 12.05s",
-    "duration_s": 15.21
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-011",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 77,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #11",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty",
-    "output_summary": "lt mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty\n1 failed, 34 passed, 1 warning in 6.57s",
-    "duration_s": 9.95
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-013",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 94,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #13",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets",
-    "output_summary": "apture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_cannot_access_ticket_assigned_to_none_in_restricted_queue\n2 failed, 33 passed, 1 warning in 6.59s",
-    "duration_s": 10.15
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-015",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 98,
-    "description": "Invert returned boolean to False",
-    "original_code": "AST node #15",
-    "mutated_code": "Invert returned boolean to False",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_superuser_accessible_tickets_q_is_unrestricted",
-    "output_summary": "-14-True-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-15-True-True-True-False-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n9 failed, 26 passed, 1 warning in 7.13s",
-    "duration_s": 10.09
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-017",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 100,
-    "description": "Invert returned boolean to True",
-    "original_code": "AST node #17",
-    "mutated_code": "Invert returned boolean to True",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_accessible_tickets_q_with_per_queue_permission_enabled",
-    "output_summary": "condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items\n8 failed, 27 passed, 1 warning in 7.42s",
-    "duration_s": 11.12
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-019",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 102,
-    "description": "Invert returned boolean to False",
-    "original_code": "AST node #19",
-    "mutated_code": "Invert returned boolean to False",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-05-False-True-False-False-True]",
-    "output_summary": "_16_combinations[MCC-06-False-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_kbcategory_branches\n5 failed, 30 passed, 1 warning in 6.68s",
-    "duration_s": 9.57
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-021",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 107,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #21",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets",
-    "output_summary": "LED tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-02-False-False-False-True-False]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_has_full_access_boolean_allow_non_staff_short_circuit_branches\n6 failed, 29 passed, 1 warning in 6.58s",
-    "duration_s": 9.93
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\USER-023",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\user.py",
-    "line_number": 118,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #23",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-05-False-True-False-False-True]",
-    "output_summary": "py::test_mcdc_pair_condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n14 failed, 21 passed, 1 warning in 5.99s",
-    "duration_s": 9.28
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-001",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 32,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #1",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_public_form_creation_forces_open_status",
-    "output_summary": "default mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_public_form_creation_forces_open_status\n1 failed, 83 passed, 1 warning in 6.52s",
-    "duration_s": 18.07
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-008",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 106,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #8",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_return_ticketccstring_and_show_subscribe_unassigned",
-    "output_summary": "_______\ntests\\team\\unit\\test_br04_state_transitions.py:208: in test_return_ticketccstring_and_show_subscribe_unassigned\n    assert show_subscribe is True\nE   assert False is True\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_return_ticketccstring_and_show_subscribe_unassigned\n1 failed, 21 passed in 5.03s",
-    "duration_s": 8.64
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-015",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 131,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #15",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 16.6
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-022",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 140,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #22",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.4
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-029",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 203,
-    "description": "Replace 'or' with 'and'",
-    "original_code": "AST node #29",
-    "mutated_code": "Replace 'or' with 'and'",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 18.6
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-036",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 231,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #36",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 18.17
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-043",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 255,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #43",
-    "mutated_code": "Replace return expression with None",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 16.78
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-050",
-    "operator": "StandardAST_ROR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 304,
-    "description": "Invert comparison Eq -> NotEq",
-    "original_code": "AST node #50",
-    "mutated_code": "Invert comparison Eq -> NotEq",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 16.96
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-057",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 326,
-    "description": "Replace 'or' with 'and'",
-    "original_code": "AST node #57",
-    "mutated_code": "Replace 'or' with 'and'",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 20.35
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-064",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 344,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #64",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 24.07
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-071",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 391,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #71",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status",
-    "output_summary": "e_ticket\n    if customfields_form or customfields_form.is_valid():\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'is_valid'\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n1 failed, 21 passed in 4.87s",
-    "duration_s": 9.43
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\UPDATE_TICKET-078",
-    "operator": "StandardAST_ROR",
-    "target_file": "src\\helpdesk\\update_ticket.py",
-    "line_number": 416,
-    "description": "Invert comparison Eq -> NotEq",
-    "original_code": "AST node #78",
-    "mutated_code": "Invert comparison Eq -> NotEq",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.41
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-001",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 65,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #1",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br01_boundaries.py::test_get_markdown_empty_input",
-    "output_summary": "am\\unit\\test_br01_boundaries.py:230: in test_get_markdown_empty_input\n    assert get_markdown(\"\") == \"\"\nE   AssertionError: assert None == ''\nE    +  where None = <function get_markdown at 0x00000285CD4ED080>('')\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_get_markdown_empty_input\n1 failed, 26 passed in 5.41s",
-    "duration_s": 9.15
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-029",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 234,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #29",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.08
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-057",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 366,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #57",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 16.9
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-085",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 543,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #85",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.89
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-113",
-    "operator": "StandardAST_ROR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 709,
-    "description": "Invert comparison IsNot -> Is",
-    "original_code": "AST node #113",
-    "mutated_code": "Invert comparison IsNot -> Is",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 20.13
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-141",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 891,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #141",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br01_boundaries.py::test_ticket_queue_and_id_from_query_helper",
-    "output_summary": "aries.py:236: in test_ticket_queue_and_id_from_query_helper\n    slug, t_id = Ticket.queue_and_id_from_query(\"support-ops-105\")\n    ^^^^^^^^^^\nE   TypeError: cannot unpack non-iterable NoneType object\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_ticket_queue_and_id_from_query_helper\n1 failed, 26 passed in 4.99s",
-    "duration_s": 9.49
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-169",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 1053,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #169",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.25
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-197",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 1248,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #197",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 18.31
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-225",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 1550,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #225",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 18.47
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-253",
-    "operator": "StandardAST_RVR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 1719,
-    "description": "Replace return expression with None",
-    "original_code": "AST node #253",
-    "mutated_code": "Replace return expression with None",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br01_boundaries.py::test_user_settings_str_representation",
-    "output_summary": ": in execute\n    return super().execute(query, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   django.db.utils.IntegrityError: NOT NULL constraint failed: helpdesk_usersettings.login_view_ticketlist\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_user_settings_str_representation\n1 failed, 26 passed in 4.90s",
-    "duration_s": 8.23
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-281",
-    "operator": "StandardAST_LCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 1941,
-    "description": "Replace 'and' with 'or'",
-    "original_code": "AST node #281",
-    "mutated_code": "Replace 'and' with 'or'",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.27
-  },
-  {
-    "mutant_id": "STD-SRC\\HELPDESK\\MODELS-309",
-    "operator": "StandardAST_BCR",
-    "target_file": "src\\helpdesk\\models.py",
-    "line_number": 2096,
-    "description": "Flip boolean constant True -> False",
-    "original_code": "AST node #309",
-    "mutated_code": "Flip boolean constant True -> False",
-    "status": "SURVIVED",
-    "killing_test": "",
-    "output_summary": "All tests passed",
-    "duration_s": 17.91
+    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 4.73s",
+    "duration_s": 8.63
   }
 ]

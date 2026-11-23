@@ -118,6 +118,10 @@ jobs:
           pip install -e .
           pip install pytest pytest-django
 
+      - name: Verify Baseline Unit Tests Pass
+        run: |
+          pytest tests/team/unit/ -q
+
       - name: Execute Mutation Engine Quality Gate
         run: |
           python tests/team/mutation/mutation_engine.py --fail-under-adj 75.0 --fail-under-raw 60.0
@@ -154,18 +158,9 @@ jobs:
           python manage.py migrate --no-input
           python manage.py loaddata demodesk/fixtures/demo.json
 
-      - name: Launch Live API Server & Execute API Suite
-        env:
-          HELPDESK_STAFF_USER: "admin"
-          HELPDESK_STAFF_PASS: "Pa33w0rd"
-          HELPDESK_CUSTOMER_USER: "sam"
-          HELPDESK_CUSTOMER_PASS: "Pa33w0rd"
+      - name: Execute REST API Test Suite (In-Memory DRF Client)
         run: |
-          python manage.py runserver 8000 &
-          SERVER_PID=$!
-          sleep 4
           pytest tests/team/api/ -v
-          kill $SERVER_PID
 
   # =========================================================================
   # JOB 5: Playwright End-to-End Use Cases (UC-01 & UC-02)

@@ -158,7 +158,9 @@ class MutationRunner:
         """Runs pytest and returns (status, killing_test, output_summary)."""
         target_tests = test_paths if test_paths else [self.test_target]
         cmd = [
-            str(BASE_DIR / "venv" / "Scripts" / "pytest.exe"),
+            sys.executable,
+            "-m",
+            "pytest",
             *target_tests,
             "-q",
             "--tb=short",
@@ -338,6 +340,16 @@ def main():
         "src/helpdesk/models.py",
     ]
     runner = MutationRunner(target_files=target_files)
+
+    # Verify baseline unit tests pass before applying mutations
+    print("=== VERIFYING BASELINE UNIT TESTS PASS ===")
+    base_status, base_killing_test, base_summary = runner.run_pytest(test_paths=[runner.test_target])
+    if base_status != "SURVIVED":
+        print(f"FATAL: Baseline test suite failed before mutations were applied!")
+        print(f"Status: {base_status} | Detail: {base_killing_test}")
+        print(f"Pytest Output:\n{base_summary}")
+        sys.exit(1)
+    print("Baseline unit tests verified clean (100% PASS).\n")
     if args.custom_only:
         print("Running Custom Domain Mutation Operators Only...")
         results = runner.run_custom_mutations()
