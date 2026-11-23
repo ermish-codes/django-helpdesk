@@ -97,6 +97,22 @@
 **Result:** 4/4 Passed
 
 ---
+### 2.5 Accessibility Before/After Fix (Replica Page)
+
+**Issue:** Sidebar toggle button (`#sidebarToggle`) missing `aria-label`.
+
+| State | Tool | Critical Violations | Result |
+|-------|------|---------------------|--------|
+| **Before Fix** | axe-core | 1 (`button-name`) | ❌ Fail |
+| **After Fix** | axe-core | 0 | ✅ Pass |
+
+**Fix Applied:** Added `aria-label="Toggle sidebar"` and `aria-hidden="true"` to the icon.
+
+**Evidence:** 
+- Replica file: `accessibility-replica.html`
+- Test file: `tests/accessibility-replica.spec.ts`
+- Playwright command: `npx playwright test tests/accessibility-replica.spec.ts`
+---
 
 ## 3. Defensive Security Assessment
 

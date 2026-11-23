@@ -15,11 +15,11 @@ async function login(page: Page, username: string, password: string) {
 }
 
 setup('authenticate as Customer (sam)', async ({ page }) => {
-  await login(page, 'sam', 'Pa33w0rd');
+  await login(page, 'sam', process.env.HELPDESK_CUSTOMER_PASS || 'Pa33w0rd');
   await page.context().storageState({ path: 'playwright/.auth/customer.json' });
 });
 
 setup('authenticate as Staff (alice)', async ({ page }) => {
-  await login(page, 'alice', 'Pa33w0rd');
+  await login(page, 'alice', process.env.HELPDESK_STAFF_PASS || 'Pa33w0rd');
   await page.context().storageState({ path: 'playwright/.auth/staff.json' });
 });

@@ -85,5 +85,25 @@ test.describe('UC-05: Unauthorized Access and Customer Isolation (RBAC)', () => 
     const url = page.url();
     expect(url).toContain('/login/');
   });
+  test.describe('Staff Access Control', () => {
+  // Staff ke liye auth state set karo
+  test.use({ storageState: 'playwright/.auth/staff.json' });
+
+  test('Staff (alice) CAN access staff dashboard', async ({ page }) => {
+    const response = await page.goto('/tickets/');
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page.locator('body')).toContainText(/tickets|dashboard/i);
+  });
+
+  test('Staff (alice) CANNOT access admin panel', async ({ page }) => {
+    const response = await page.goto('/admin/');
+    const url = page.url();
+    const status = response?.status();
+    
+    // Admin panel restricted hai (403 ya redirect)
+    const isBlocked = status === 403 || status === 404 || url.includes('/login/');
+    expect(isBlocked).toBeTruthy();
+  });
+});
 
 });
