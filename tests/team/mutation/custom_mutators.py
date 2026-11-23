@@ -13,6 +13,7 @@ Implements two specialized mutation operators aligned with project business rule
    - Mutating ticket status change guards and FollowUp audit logging in update_ticket.py.
 """
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -113,10 +114,14 @@ class ASTPermissionLifecycleMutator:
         if "user.py" in target_file:
             # 1. Superuser full access inversion
             def apply_perm_superuser(src: str) -> str:
-                return src.replace(
-                    "if self.user.is_superuser:\n            return True",
-                    "if self.user.is_superuser:\n            return False"
+                res, count = re.subn(
+                    r"if\s+self\.user\.is_superuser:\s*return\s+True",
+                    "if self.user.is_superuser:\n            return False",
+                    src
                 )
+                assert count > 0, "CUSTOM-PERM-01: Pattern did not match in user.py"
+                return res
+
             mutants.append(CustomMutant(
                 mutant_id="CUSTOM-PERM-01",
                 operator_name="PermissionLifecycleMutator",
@@ -130,10 +135,14 @@ class ASTPermissionLifecycleMutator:
 
             # 2. Per-queue staff permission inversion
             def apply_perm_perqueue(src: str) -> str:
-                return src.replace(
-                    "if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION:\n            return False",
-                    "if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION:\n            return True"
+                res, count = re.subn(
+                    r"if\s+helpdesk_settings\.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION:\s*return\s+False",
+                    "if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION:\n            return True",
+                    src
                 )
+                assert count > 0, "CUSTOM-PERM-02: Pattern did not match in user.py"
+                return res
+
             mutants.append(CustomMutant(
                 mutant_id="CUSTOM-PERM-02",
                 operator_name="PermissionLifecycleMutator",
@@ -147,10 +156,14 @@ class ASTPermissionLifecycleMutator:
 
             # 3. Staff permission inversion
             def apply_perm_staff(src: str) -> str:
-                return src.replace(
-                    "if self.user.is_staff:\n            return True",
-                    "if self.user.is_staff:\n            return False"
+                res, count = re.subn(
+                    r"if\s+self\.user\.is_staff:\s*return\s+True",
+                    "if self.user.is_staff:\n            return False",
+                    src
                 )
+                assert count > 0, "CUSTOM-PERM-03: Pattern did not match in user.py"
+                return res
+
             mutants.append(CustomMutant(
                 mutant_id="CUSTOM-PERM-03",
                 operator_name="PermissionLifecycleMutator",
@@ -164,10 +177,14 @@ class ASTPermissionLifecycleMutator:
 
             # 4. Anonymous user accessible tickets bypass
             def apply_perm_anon(src: str) -> str:
-                return src.replace(
-                    "if not self.user.is_authenticated:\n            return Q(pk__in=[])",
-                    "if not self.user.is_authenticated:\n            return Q()"
+                res, count = re.subn(
+                    r"if\s+not\s+self\.user\.is_authenticated:\s*return\s+Q\(pk__in=\[\]\)",
+                    "if not self.user.is_authenticated:\n            return Q()",
+                    src
                 )
+                assert count > 0, "CUSTOM-PERM-04: Pattern did not match in user.py"
+                return res
+
             mutants.append(CustomMutant(
                 mutant_id="CUSTOM-PERM-04",
                 operator_name="PermissionLifecycleMutator",
@@ -181,10 +198,14 @@ class ASTPermissionLifecycleMutator:
 
             # 5. Customer ticket isolation inversion
             def apply_perm_isolation(src: str) -> str:
-                return src.replace(
-                    "reachable = Q(assigned_to=self.user)",
-                    "reachable = ~Q(assigned_to=self.user)"
+                res, count = re.subn(
+                    r"reachable\s*=\s*Q\(assigned_to=self\.user\)",
+                    "reachable = ~Q(assigned_to=self.user)",
+                    src
                 )
+                assert count > 0, "CUSTOM-PERM-05: Pattern did not match in user.py"
+                return res
+
             mutants.append(CustomMutant(
                 mutant_id="CUSTOM-PERM-05",
                 operator_name="PermissionLifecycleMutator",
@@ -198,10 +219,14 @@ class ASTPermissionLifecycleMutator:
 
             # 6. can_access_queue fallback logic mutation (AND -> OR)
             def apply_perm_queue_and_or(src: str) -> str:
-                return src.replace(
-                    "helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION\n                and self.user.has_perm(queue.permission_name)",
-                    "helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION\n                or self.user.has_perm(queue.permission_name)"
+                res, count = re.subn(
+                    r"helpdesk_settings\.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION\s+and\s+self\.user\.has_perm\(queue\.permission_name\)",
+                    "helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION\n                or self.user.has_perm(queue.permission_name)",
+                    src
                 )
+                assert count > 0, "CUSTOM-PERM-06: Pattern did not match in user.py"
+                return res
+
             mutants.append(CustomMutant(
                 mutant_id="CUSTOM-PERM-06",
                 operator_name="PermissionLifecycleMutator",

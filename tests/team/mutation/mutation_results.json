@@ -9,8 +9,8 @@
     "mutated_code": "if self.user.is_superuser: return False",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_superuser_accessible_tickets_q_is_unrestricted",
-    "output_summary": "-14-True-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-15-True-True-True-False-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n9 failed, 26 passed, 1 warning in 7.84s",
-    "duration_s": 11.89
+    "output_summary": "-14-True-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-15-True-True-True-False-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_accessible_queues_execution\n9 failed, 28 passed, 1 warning in 6.81s",
+    "duration_s": 10.05
   },
   {
     "mutant_id": "CUSTOM-PERM-02",
@@ -22,8 +22,8 @@
     "mutated_code": "if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION: return True",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_accessible_tickets_q_with_per_queue_permission_enabled",
-    "output_summary": "condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items\n8 failed, 27 passed, 1 warning in 7.33s",
-    "duration_s": 11.6
+    "output_summary": "ondition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_get_allowed_kb_categories_and_assigned_items\n8 failed, 29 passed, 1 warning in 11.96s",
+    "duration_s": 16.0
   },
   {
     "mutant_id": "CUSTOM-PERM-03",
@@ -35,8 +35,8 @@
     "mutated_code": "if self.user.is_staff: return False",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-05-False-True-False-False-True]",
-    "output_summary": "_16_combinations[MCC-06-False-True-False-True-True]\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_kbcategory_branches\n5 failed, 30 passed, 1 warning in 6.53s",
-    "duration_s": 10.67
+    "output_summary": "ean_permissions.py::test_mcdc_pair_condition_B_staff_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_kbcategory_branches\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_has_full_access_staff_user\n6 failed, 31 passed, 1 warning in 6.58s",
+    "duration_s": 10.78
   },
   {
     "mutant_id": "CUSTOM-PERM-04",
@@ -48,8 +48,8 @@
     "mutated_code": "if not self.user.is_authenticated: return Q()",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty",
-    "output_summary": "lt mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty\n1 failed, 34 passed, 1 warning in 5.92s",
-    "duration_s": 9.23
+    "output_summary": "lt mailer. Configure settings.MAILERS to avoid errors when sending email.\n    return msg.send()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_anonymous_user_accessible_tickets_q_is_empty\n1 failed, 36 passed, 1 warning in 5.25s",
+    "duration_s": 8.8
   },
   {
     "mutant_id": "CUSTOM-PERM-05",
@@ -61,8 +61,8 @@
     "mutated_code": "reachable = ~Q(assigned_to=self.user)",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets",
-    "output_summary": "apture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_cannot_access_ticket_assigned_to_none_in_restricted_queue\n2 failed, 33 passed, 1 warning in 6.68s",
-    "duration_s": 9.77
+    "output_summary": "apture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_isolation_cannot_access_unassigned_private_tickets\nFAILED tests/team/unit/test_br02_initial_state_isolation.py::test_customer_cannot_access_ticket_assigned_to_none_in_restricted_queue\n2 failed, 35 passed, 1 warning in 5.51s",
+    "duration_s": 8.47
   },
   {
     "mutant_id": "CUSTOM-PERM-06",
@@ -74,8 +74,8 @@
     "mutated_code": "HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION or self.user.has_perm(queue.permission_name)",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations[MCC-02-False-False-False-True-False]",
-    "output_summary": "condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\n7 failed, 28 passed, 1 warning in 5.48s",
-    "duration_s": 8.53
+    "output_summary": "condition_A_superuser_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_C_per_queue_mode_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_mcdc_pair_condition_D_queue_permission_independence\nFAILED tests/team/unit/test_br03_boolean_permissions.py::test_can_access_ticket_assigned_to_branch\n7 failed, 30 passed, 1 warning in 5.84s",
+    "duration_s": 9.4
   },
   {
     "mutant_id": "CUSTOM-FLOW-01",
@@ -87,8 +87,8 @@
     "mutated_code": "if new_status == ticket.status:",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "us_when_status_changes_with_existing_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_with_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_without_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n5 failed, 17 passed in 4.32s",
-    "duration_s": 7.68
+    "output_summary": "us_when_status_changes_with_existing_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_with_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_same_status_without_comment\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n5 failed, 17 passed in 4.34s",
+    "duration_s": 7.75
   },
   {
     "mutant_id": "CUSTOM-FLOW-02",
@@ -100,8 +100,8 @@
     "mutated_code": "pass",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "E    +  and   4 = Ticket.CLOSED_STATUS\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 4.79s",
-    "duration_s": 8.09
+    "output_summary": "E    +  and   4 = Ticket.CLOSED_STATUS\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 5.06s",
+    "duration_s": 8.68
   },
   {
     "mutant_id": "CUSTOM-FLOW-03",
@@ -113,8 +113,8 @@
     "mutated_code": "if not follow_up.title:",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "ned to agent and Closed\nE     + Closed\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 5.18s",
-    "duration_s": 9.22
+    "output_summary": "ned to agent and Closed\nE     + Closed\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_with_existing_title\n2 failed, 20 passed in 4.06s",
+    "duration_s": 8.2
   },
   {
     "mutant_id": "CUSTOM-FLOW-04",
@@ -126,8 +126,8 @@
     "mutated_code": "pass",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title",
-    "output_summary": "a value for field \"id\" before this relationship can be used.\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n2 failed, 20 passed in 7.88s",
-    "duration_s": 13.28
+    "output_summary": "a value for field \"id\" before this relationship can be used.\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br04_state_transitions.py::test_get_and_set_ticket_status_when_status_changes_without_prior_title\nFAILED tests/team/unit/test_br04_state_transitions.py::test_update_ticket_function_priority_and_status\n2 failed, 20 passed in 5.23s",
+    "duration_s": 9.1
   },
   {
     "mutant_id": "CUSTOM-BND-01",
@@ -139,8 +139,8 @@
     "mutated_code": "self.title = self.title[:196] + \"...\"",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars",
-    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 5.34s",
-    "duration_s": 9.48
+    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 4.70s",
+    "duration_s": 8.65
   },
   {
     "mutant_id": "CUSTOM-BND-02",
@@ -152,8 +152,8 @@
     "mutated_code": "self.title = self.title[:200] + \"...\"",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars",
-    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 6.40s",
-    "duration_s": 10.1
+    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 4.61s",
+    "duration_s": 7.78
   },
   {
     "mutant_id": "CUSTOM-BND-03",
@@ -165,8 +165,8 @@
     "mutated_code": "if len(self.title) >= 200:",
     "status": "KILLED",
     "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_preserves_title_under_200_chars",
-    "output_summary": "BBBBBBBBBB...BBBBBBBBBBBBB'\nE     \nE     Skipping 187 identical leading characters in diff, use -v to show\nE     - BBBBBBBBBBBBB\nE     ?           ^^^\nE     + BBBBBBBBBB...\nE     ?           ^^^\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_preserves_title_under_200_chars\n1 failed, 26 passed in 4.63s",
-    "duration_s": 7.72
+    "output_summary": "BBBBBBBBBB...BBBBBBBBBBBBB'\nE     \nE     Skipping 187 identical leading characters in diff, use -v to show\nE     - BBBBBBBBBBBBB\nE     ?           ^^^\nE     + BBBBBBBBBB...\nE     ?           ^^^\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_preserves_title_under_200_chars\n1 failed, 26 passed in 5.55s",
+    "duration_s": 8.66
   },
   {
     "mutant_id": "CUSTOM-BND-04",
@@ -176,9 +176,9 @@
     "description": "Disable title truncation on save",
     "original_code": "self.title = self.title[:197] + \"...\"",
     "mutated_code": "pass",
-    "status": "KILLED",
-    "killing_test": "tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars",
-    "output_summary": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA>.title\n=========================== short test summary info ===========================\nFAILED tests/team/unit/test_br01_boundaries.py::test_model_save_truncates_title_exceeding_200_chars\n1 failed, 26 passed in 4.73s",
-    "duration_s": 8.63
+    "status": "TIMEOUT",
+    "killing_test": "Execution timed out",
+    "output_summary": "Test execution exceeded timeout limit",
+    "duration_s": 32.12
   }
 ]

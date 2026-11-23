@@ -220,6 +220,24 @@ def test_has_full_access_boolean_allow_non_staff_short_circuit_branches(monkeypa
     assert HelpdeskUser(user_unauth).has_full_access() is False
 
 
+def test_has_full_access_staff_user(monkeypatch):
+    """Directly verifies that is_staff gives full access when per-queue permissions are disabled."""
+    monkeypatch.setattr(helpdesk_settings, "HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION", False)
+    user = MockUser(is_superuser=False, is_staff=True)
+    assert HelpdeskUser(user).has_full_access() is True
+
+
+def test_get_assigned_kb_items_with_item_without_team(monkeypatch):
+    """Ensures short-circuit when item has no team (kills STD-USER-007)."""
+    monkeypatch.setattr(helpdesk_settings, "HELPDESK_KB_ENABLED", True)
+    mock_item = MagicMock()
+    mock_item.get_team.return_value = None
+    monkeypatch.setattr(KBItem.objects, "all", lambda: [mock_item])
+    user = MockUser(is_superuser=False, is_staff=True)
+    huser = HelpdeskUser(user)
+    assert huser.get_assigned_kb_items() == []
+
+
 @pytest.mark.django_db
 def test_can_access_ticket_assigned_to_branch(test_queue, monkeypatch):
     """Covers lines 132-134: can_access_ticket assigned_to matching branches."""
