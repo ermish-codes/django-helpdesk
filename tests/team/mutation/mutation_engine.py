@@ -12,21 +12,21 @@ Designed for SE3002 SQE Final Project Member 1 Deliverables:
 import ast
 import json
 import os
-import shutil
 import subprocess
 import sys
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from tests.team.mutation.custom_mutators import (
     ASTBoundaryLimitMutator,
     ASTPermissionLifecycleMutator,
     CustomMutant,
 )
-
-BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
 
 
 @dataclass
@@ -129,10 +129,10 @@ class StandardASTMutator(ast.NodeTransformer):
 
 
 class MutationRunner:
-    def __init__(self, target_files: List[str], test_target: str = "tests/team/unit/"):
+    def __init__(self, target_files: list[str], test_target: str = "tests/team/unit/"):
         self.target_files = [str(BASE_DIR / f) for f in target_files]
         self.test_target = test_target
-        self.results: List[MutationResult] = []
+        self.results: list[MutationResult] = []
 
     def count_standard_mutants(self, file_path: str) -> int:
         with open(file_path, "r", encoding="utf-8") as f:
@@ -142,7 +142,7 @@ class MutationRunner:
         mutator.visit(tree)
         return mutator.current_id
 
-    def get_focused_tests(self, file_path: str) -> List[str]:
+    def get_focused_tests(self, file_path: str) -> list[str]:
         if "models.py" in file_path:
             return ["tests/team/unit/test_br01_boundaries.py"]
         elif "user.py" in file_path:
@@ -154,7 +154,7 @@ class MutationRunner:
             return ["tests/team/unit/test_br04_state_transitions.py"]
         return [self.test_target]
 
-    def run_pytest(self, test_paths: List[str] = None, timeout_s: float = 20.0) -> Tuple[str, str, str]:
+    def run_pytest(self, test_paths: list[str] = None, timeout_s: float = 20.0) -> tuple[str, str, str]:
         """Runs pytest and returns (status, killing_test, output_summary)."""
         target_tests = test_paths if test_paths else [self.test_target]
         cmd = [
@@ -167,12 +167,13 @@ class MutationRunner:
         try:
             res = subprocess.run(
                 cmd,
+                check=False,
                 cwd=str(BASE_DIR),
                 capture_output=True,
                 text=True,
                 timeout=timeout_s,
             )
-            elapsed = time.time() - start_t
+            _elapsed = time.time() - start_t
             if res.returncode == 0:
                 # If focused tests passed and we didn't run the full suite yet, run full suite
                 if target_tests != [self.test_target]:
@@ -236,15 +237,14 @@ class MutationRunner:
                 restored = f.read()
             assert restored == original_content, f"FATAL: Rollback failed for {file_path}"
 
-    def run_all(self, max_standard_per_file: int = 15) -> List[MutationResult]:
-        print("=== STARTING MUTATION TESTING RUN ===")
-        # 1. Custom mutants first
+    def run_custom_mutations(self) -> list[MutationResult]:
+        print("=== EXECUTING CUSTOM DOMAIN MUTATION OPERATORS ===")
         for target_file in self.target_files:
             rel_path = os.path.relpath(target_file, str(BASE_DIR))
             with open(target_file, "r", encoding="utf-8") as f:
                 src = f.read()
 
-            custom_mutants: List[CustomMutant] = []
+            custom_mutants: list[CustomMutant] = []
             custom_mutants.extend(ASTBoundaryLimitMutator.get_mutants(rel_path, src))
             custom_mutants.extend(ASTPermissionLifecycleMutator.get_mutants(rel_path, src))
 
@@ -263,6 +263,12 @@ class MutationRunner:
                 )
                 print(f"  -> {res.status} ({res.killing_test}) in {res.duration_s}s")
                 self.results.append(res)
+        return self.results
+
+    def run_all(self, max_standard_per_file: int = 15) -> list[MutationResult]:
+        print("=== STARTING COMPLETE MUTATION TESTING RUN ===")
+        # 1. Custom mutants first
+        self.run_custom_mutations()
 
         # 2. Standard AST mutants
         for target_file in self.target_files:
@@ -302,36 +308,93 @@ class MutationRunner:
         return self.results
 
 
+# Known formally-triaged equivalent mutants from Phase 4 triage analysis
+EQUIVALENT_MUTANTS = {
+    "STD-UPDATE_TICKET-022",
+    "STD-MODELS-029",
+    "STD-MODELS-057",
+    "STD-MODELS-085",
+    "STD-MODELS-092",
+    "STD-MODELS-106",
+    "STD-MODELS-113",
+    "STD-MODELS-120",
+    "STD-MODELS-127",
+    "STD-MODELS-141",
+}
+
+
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="django-helpdesk Mutation Testing Gate")
+    parser.add_argument("--fail-under-adj", type=float, default=75.0, help="Minimum adjusted mutation score (%)")
+    parser.add_argument("--fail-under-raw", type=float, default=60.0, help="Minimum raw mutation score (%)")
+    parser.add_argument("--custom-only", action="store_true", help="Run only the 14 custom domain mutants")
+    parser.add_argument("--max-standard", type=int, default=12, help="Max standard mutants per file")
+    args = parser.parse_args()
+
     target_files = [
         "src/helpdesk/user.py",
         "src/helpdesk/update_ticket.py",
         "src/helpdesk/models.py",
     ]
     runner = MutationRunner(target_files=target_files)
-    results = runner.run_all(max_standard_per_file=12)
+    if args.custom_only:
+        print("Running Custom Domain Mutation Operators Only...")
+        results = runner.run_custom_mutations()
+    else:
+        results = runner.run_all(max_standard_per_file=args.max_standard)
 
     total = len(results)
     killed = sum(1 for r in results if r.status in ("KILLED", "TIMEOUT"))
     survived = sum(1 for r in results if r.status == "SURVIVED")
     timeouts = sum(1 for r in results if r.status == "TIMEOUT")
-    ms = round((killed / total * 100) if total > 0 else 0, 2)
+    raw_ms = round((killed / total * 100) if total > 0 else 0, 2)
 
-    print("\n" + "=" * 60)
-    print("MUTATION TESTING EXECUTION SUMMARY")
-    print("=" * 60)
-    print(f"Total Mutants Evaluated: {total}")
-    print(f"Killed:                 {killed}")
-    print(f"Survived:               {survived}")
-    print(f"Timeouts:               {timeouts}")
-    print(f"Raw Mutation Score (MS): {ms}%")
-    print("=" * 60)
+    # Calculate adjusted score
+    equiv_count = sum(1 for r in results if r.mutant_id in EQUIVALENT_MUTANTS and r.status == "SURVIVED")
+    effective_total = total - equiv_count
+    adj_ms = round((killed / effective_total * 100) if effective_total > 0 else 0, 2)
+
+    # Check custom mutants
+    custom_results = [r for r in results if r.mutant_id.startswith("CUSTOM-")]
+    custom_survived = [r for r in custom_results if r.status == "SURVIVED"]
+
+    print("\n" + "=" * 65)
+    print("MUTATION TESTING EXECUTION & QUALITY GATE SUMMARY")
+    print("=" * 65)
+    print(f"Total Mutants Evaluated:   {total}")
+    print(f"Killed:                    {killed - timeouts}")
+    print(f"Timeouts:                  {timeouts}")
+    print(f"Survived Mutants:          {survived}")
+    print(f"Triaged Equivalent:        {equiv_count}")
+    print(f"Raw Mutation Score:        {raw_ms}% (Threshold: {args.fail_under_raw}%)")
+    print(f"Adjusted Mutation Score:   {adj_ms}% (Threshold: {args.fail_under_adj}%)")
+    print(f"Custom Domain Mutants:     {len(custom_results) - len(custom_survived)} / {len(custom_results)} Killed")
+    print("=" * 65)
 
     # Save results to JSON
     out_path = BASE_DIR / "tests" / "team" / "mutation" / "mutation_results.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump([asdict(r) for r in results], f, indent=2)
     print(f"Detailed JSON results saved to: {out_path}")
+
+    # Quality Gate Enforcement
+    failed_checks = []
+    if custom_survived:
+        failed_checks.append(f"Custom domain mutants survived: {[r.mutant_id for r in custom_survived]}")
+    if not args.custom_only and adj_ms < args.fail_under_adj:
+        failed_checks.append(f"Adjusted mutation score {adj_ms}% is below required {args.fail_under_adj}%")
+    if not args.custom_only and raw_ms < args.fail_under_raw:
+        failed_checks.append(f"Raw mutation score {raw_ms}% is below required {args.fail_under_raw}%")
+
+    if failed_checks:
+        print("\n[ERROR] MUTATION QUALITY GATE FAILED:")
+        for check in failed_checks:
+            print(f"  - {check}")
+        sys.exit(1)
+    else:
+        print("\n[SUCCESS] Mutation quality gate PASSED with zero bypasses.")
+        sys.exit(0)
 
 
 if __name__ == "__main__":

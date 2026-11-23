@@ -10,11 +10,12 @@ Enforces:
 """
 
 from unittest.mock import MagicMock
+
 import pytest
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Permission
+
 from helpdesk import settings as helpdesk_settings
-from helpdesk.models import KBCategory, KBItem, Queue, Ticket
+from helpdesk.models import KBCategory, KBItem, Queue
 from helpdesk.user import HelpdeskUser, huser_from_request
 
 User = get_user_model()

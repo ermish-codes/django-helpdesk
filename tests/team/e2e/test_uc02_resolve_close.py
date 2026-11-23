@@ -19,9 +19,10 @@ Test Coverage:
 """
 
 import os
+
 import pytest
 from django.contrib.auth import get_user_model
-from django.utils import timezone
+
 from helpdesk.models import FollowUp, Queue, Ticket
 
 os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"

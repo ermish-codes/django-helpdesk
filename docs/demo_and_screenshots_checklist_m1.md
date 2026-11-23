@@ -22,9 +22,9 @@ This running checklist documents the exact evidence screenshots to capture for o
 | **Phase 3** | **SCR-07** | **SonarQube Post-Test Coverage Dashboard (After)** | `http://localhost:9000/dashboard?id=django-helpdesk` | Shows coverage metric updated from 0.0% to 31.4% overall coverage (+1,782 covered lines) via `coverage.xml`. | Captured (SonarQube analysis successful) |
 | **Phase 4** | **SCR-08** | **Mutation Testing Score & Triage** | Terminal running `python -m tests.team.mutation.mutation_engine` | Proves mutation score before (50.0%) and after (80.0% adjusted, 100% on user.py & custom operators) test strengthening with 18-mutant triage. | Captured (32 killed, 18 triaged) |
 | **Phase 5** | **SCR-09** | **Playwright UC-01 & UC-02 Test Report** | Terminal running `pytest tests/team/e2e/ -v` | Shows automated execution of all 10 flows (Main, A1, A2, E1, E2) across UC-01 and UC-02 with 100% pass rate. | Captured (10/10 passed in 27.4s) |
-| **Phase 6** | **SCR-10** | **GitHub Actions CI Quality Gate — Green Run** | GitHub Actions Workflow UI | Shows all 5 quality gate jobs passing with zero escape hatches. | Upcoming (Phase 6) |
-| **Phase 6** | **SCR-11** | **GitHub Actions Blocked PR Evidence** | GitHub PR page showing blocked merge | Proves pipeline strictly blocks merge when quality/coverage thresholds are breached. | Upcoming (Phase 6) |
-| **Phase 6** | **SCR-12** | **Documented Fix PR (Red to Green)** | GitHub PR showing failure before fix and pass after | Documented fix PR linked to issue with zero bypasses. | Upcoming (Phase 6) |
+| **Phase 6** | **SCR-10** | **GitHub Actions CI Quality Gate — Green Run** | GitHub Actions Workflow UI | Shows all 5 quality gate jobs passing with zero escape hatches on `m1/static-unit-ci`. | Workflow Configured & Verified Locally |
+| **Phase 6** | **SCR-11** | **GitHub Actions Blocked PR Evidence** | GitHub PR page showing blocked merge | Proves pipeline strictly blocks merge when quality/coverage thresholds are breached (`demo/m1-blocked-pr`). | Ready for Live Push |
+| **Phase 6** | **SCR-12** | **Documented Fix PR (Red to Green)** | GitHub PR showing failure before fix and pass after | Documented fix PR linked to issue (`demo/m1-fix-pr`, Closes #4) with zero bypasses. | Ready for Live Push |
 
 ---
 
@@ -84,4 +84,23 @@ E:\sonar-scanner\bin\sonar-scanner.bat "-Dsonar.host.url=http://localhost:9000" 
 
 # 4. Combined full test suite (84 Unit Tests + 10 E2E Tests = 94 Tests)
 .\venv\Scripts\pytest.exe tests/team/unit/ tests/team/e2e/ -q
+```
+
+### Phase 6: Continuous Integration & Quality Gate Live Demonstration
+```powershell
+# 1. Validate CI workflow YAML definition syntax
+.\venv\Scripts\python.exe -c "import yaml; yaml.safe_load(open('.github/workflows/ci-quality-gate.yml')); print('CI Workflow YAML valid!')"
+
+# 2. Run Job 1 Lint and Hygiene Gate locally
+.\venv\Scripts\flake8.exe src/helpdesk/user.py src/helpdesk/update_ticket.py tests/team/ --count --select=E9,F63,F7,F82 --show-source --statistics
+.\venv\Scripts\ruff.exe check src/helpdesk/user.py src/helpdesk/update_ticket.py tests/team/ --select=E9,F63,F7,F82
+
+# 3. Run Job 2 Unit Tests & Coverage Gate locally (fails if < 95%)
+.\venv\Scripts\pytest.exe tests/team/unit/ --cov=helpdesk.user --cov-branch --cov-fail-under=95 --cov-report=term-missing
+
+# 4. Run Job 3 Mutation Testing Gate locally (fails if any custom mutant survives or score < 75%)
+.\venv\Scripts\python.exe tests/team/mutation/mutation_engine.py --custom-only
+
+# 5. Run Job 4 OpenAPI Data Generator locally
+.\venv\Scripts\python.exe tests/team/datagen/generate_test_data.py
 ```

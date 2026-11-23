@@ -13,10 +13,8 @@ Implements two specialized mutation operators aligned with project business rule
    - Mutating ticket status change guards and FollowUp audit logging in update_ticket.py.
 """
 
-import ast
-import copy
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import List, Callable, Optional
 
 
 @dataclass
@@ -35,7 +33,7 @@ class ASTBoundaryLimitMutator:
     """Operator 1: Mutates domain boundaries (Priority 1..5, Title length 200)."""
 
     @staticmethod
-    def get_mutants(target_file: str, source_code: str) -> List[CustomMutant]:
+    def get_mutants(target_file: str, source_code: str) -> list[CustomMutant]:
         mutants = []
         if "models.py" in target_file:
             # Title truncation limit in Ticket.save (lines 647-648)
@@ -109,7 +107,7 @@ class ASTPermissionLifecycleMutator:
     """Operator 2: Mutates permission guards (BR-02/BR-03) and status lifecycle (BR-04)."""
 
     @staticmethod
-    def get_mutants(target_file: str, source_code: str) -> List[CustomMutant]:
+    def get_mutants(target_file: str, source_code: str) -> list[CustomMutant]:
         mutants = []
 
         if "user.py" in target_file:

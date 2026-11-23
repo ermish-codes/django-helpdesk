@@ -8,9 +8,9 @@ Enforces:
 """
 
 import pytest
-from django import forms
 from django.contrib.auth import get_user_model
-from helpdesk.forms import PublicTicketForm, TicketForm
+
+from helpdesk.forms import PublicTicketForm
 from helpdesk.models import Queue, Ticket
 
 User = get_user_model()
@@ -207,6 +207,7 @@ def test_missing_queue_is_rejected():
 def test_user_settings_str_representation():
     """Kills STD-MODELS-001: Verifies UserSettings.__str__ format."""
     from django.contrib.auth import get_user_model
+
     from helpdesk.models import UserSettings
     user = get_user_model().objects.create_user(username="settings_user", email="su@example.com")
     settings = UserSettings.objects.get(user=user)

@@ -12,6 +12,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
 from django.db.models import Q
+
 from helpdesk import settings as helpdesk_settings
 from helpdesk.forms import PublicTicketForm, TicketForm
 from helpdesk.models import Queue, Ticket

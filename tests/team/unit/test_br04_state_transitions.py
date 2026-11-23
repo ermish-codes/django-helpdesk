@@ -11,6 +11,7 @@ Enforces:
 import pytest
 from django.contrib.auth import get_user_model
 from django.utils import timezone
+
 from helpdesk import settings as helpdesk_settings
 from helpdesk.models import FollowUp, Queue, Ticket
 from helpdesk.update_ticket import (
@@ -157,7 +158,7 @@ def test_get_and_set_ticket_status_same_status_with_comment(base_ticket):
         title="",
         comment="This is an internal note without status change.",
     )
-    old_str, old_code = get_and_set_ticket_status(Ticket.OPEN_STATUS, base_ticket, follow_up)
+    _old_str, old_code = get_and_set_ticket_status(Ticket.OPEN_STATUS, base_ticket, follow_up)
 
     assert old_code == Ticket.OPEN_STATUS
     assert base_ticket.status == Ticket.OPEN_STATUS
@@ -176,7 +177,7 @@ def test_get_and_set_ticket_status_same_status_without_comment(base_ticket):
         title="",
         comment="",
     )
-    old_str, old_code = get_and_set_ticket_status(Ticket.OPEN_STATUS, base_ticket, follow_up)
+    _old_str, old_code = get_and_set_ticket_status(Ticket.OPEN_STATUS, base_ticket, follow_up)
 
     assert old_code == Ticket.OPEN_STATUS
     assert base_ticket.status == Ticket.OPEN_STATUS
@@ -214,7 +215,7 @@ def test_return_ticketccstring_and_show_subscribe_assigned_user(queue):
     """Kills STD-UPDATE_TICKET-015: show_subscribe becomes False when user is assigned."""
     staff = User.objects.create_user(username="assigned_staff", email="as@example.com", is_staff=True)
     ticket = Ticket.objects.create(title="Assigned Sub Test", queue=queue, status=Ticket.OPEN_STATUS, assigned_to=staff)
-    cc_str, show_subscribe = return_ticketccstring_and_show_subscribe(staff, ticket)
+    _cc_str, show_subscribe = return_ticketccstring_and_show_subscribe(staff, ticket)
     assert show_subscribe is False
 
 
