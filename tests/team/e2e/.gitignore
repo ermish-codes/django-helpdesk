@@ -1,0 +1,7 @@
+﻿# Ignore generated test reports
+playwright-report/
+test-results/
+package-lock.json
+
+playwright/.auth/*.json
+nikto-report.html
