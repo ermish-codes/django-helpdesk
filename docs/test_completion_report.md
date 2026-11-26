@@ -114,7 +114,7 @@ Residual risk scores combine Member 1's consolidated 14-risk register (`PR-01`..
 | **PR-10** | Untested runtime decision branches in multi-condition predicates | 16 | Full 16-row MCC truth table and minimal MC/DC test pairs implemented in `test_br03_boolean_permissions.py` (100% target branch coverage). | 1 | 3 | **3** | **ACCEPTED** |
 | **PR-11** | E2E browser timing drift and element selector collisions | 12 | Self-contained `pytest-django` `live_server` (UC-01/02) + Playwright TS web-first assertions & cleanup hooks (UC-03–06) eliminate flakiness. | 1 | 2 | **2** | **ACCEPTED** |
 | **PR-12** | Split-brain SQLite database locking and CI runner background server contention | 16 | Synchronized CI pipeline with `demo_data --reset` before live server boot and in-memory unit isolation. | 1 | 3 | **3** | **ACCEPTED** |
-| **PJ-01** | Team member becomes unavailable during project viva or evaluation week | 8 | Cross-training across modules; modular report packs (`docs/member1_report_pack.md`), shared RTM, and live demo runbooks. | 1 | 3 | **3** | **ACCEPTED** |
+| **PJ-01** | Team member becomes unavailable during project viva or evaluation week | 8 | Cross-training across modules; modular phase reports (`docs/phase2_static_cfg.md`–`docs/phase6_ci_quality_gate.md`), shared RTM, and live demo runbooks. | 1 | 3 | **3** | **ACCEPTED** |
 | **PJ-02** | CI pipeline fails on main branch immediately prior to submission | 15 | Zero-bypass CI quality gate workflow verified; Section 9 post-merge smoke test gates final integration into `main`. | 1 | 4 | **4** | **MONITOR** |
 
 * **Pre-Mitigation Risk Exposure:** 180 / 350 (Average: 12.86 — Medium)
@@ -176,7 +176,7 @@ Residual risk scores combine Member 1's consolidated 14-risk register (`PR-01`..
 | **Mutation Testing Report** | [`docs/phase4_mutation_analysis.md`](docs/phase4_mutation_analysis.md) | Custom AST mutators (14 operators, 100% killed, 80.0% adjusted score) |
 | **Playwright E2E Report (UC-01/UC-02)** | [`docs/phase5_e2e_use_cases.md`](docs/phase5_e2e_use_cases.md) | UC-01 & UC-02 specifications and 10 Python Playwright scenarios |
 | **CI Quality Gate Report** | [`docs/phase6_ci_quality_gate.md`](docs/phase6_ci_quality_gate.md) | Zero-bypass GitHub Actions CI gate and PR verification runbooks |
-| **Consolidated Member 1 Master Pack** | [`docs/member1_report_pack.md`](docs/member1_report_pack.md) | Consolidated Member 1 submission deliverable |
+| **Authoritative Member 1 Phase Reports** | [`docs/phase2_static_cfg.md`](docs/phase2_static_cfg.md)–[`docs/phase6_ci_quality_gate.md`](docs/phase6_ci_quality_gate.md) | Authoritative Phase 2–6 Member 1 deliverables |
 | **Unit Test Suite** | [`tests/team/unit/`](tests/team/unit/) | 84 automated white-box unit tests (`test_br01_boundaries.py`..`test_br04_state_transitions.py`) |
 | **Mutation Engine** | [`tests/team/mutation/mutation_engine.py`](tests/team/mutation/mutation_engine.py) | Cross-platform AST mutation runner (`custom_mutators.py`, `mutation_results.json`) |
 | **Python Playwright E2E Suite** | [`tests/team/e2e/test_uc01_ticket_submission.py`](tests/team/e2e/test_uc01_ticket_submission.py) | UC-01 & [`tests/team/e2e/test_uc02_resolve_close.py`](tests/team/e2e/test_uc02_resolve_close.py) (10 scenarios) |

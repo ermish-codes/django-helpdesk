@@ -26,7 +26,7 @@
 | **PR-10** | Untested runtime decision branches in multi-condition predicates | Product | 4 | 4 | 16 | **High** | Full 16-row MCC truth table and minimal MC/DC test pairs implemented in `test_br03_boolean_permissions.py` (100% target branch coverage). | 1 | 3 | **3** | **Low** |
 | **PR-11** | E2E browser timing drift and element selector collisions | Product | 4 | 3 | 12 | **Medium** | Self-contained `pytest-django` `live_server` with Playwright auto-wait, explicit button role selectors, and dual-layer ORM DB assertions. | 1 | 2 | **2** | **Low** |
 | **PR-12** | Split-brain SQLite database locking and CI runner background server contention | Product | 4 | 4 | 16 | **High** | Refactored API tests to in-memory DRF `APIClient` (`@pytest.mark.django_db`); eliminated detached server processes and port locks. | 1 | 3 | **3** | **Low** |
-| **PJ-01** | Team member becomes unavailable during project viva or evaluation week | Project | 2 | 4 | 8 | **Medium** | Cross-training across modules; modular report packs (`member1_report_pack.md`), shared RTM, and live demo runbooks. | 1 | 3 | **3** | **Low** |
+| **PJ-01** | Team member becomes unavailable during project viva or evaluation week | Project | 2 | 4 | 8 | **Medium** | Cross-training across modules; modular phase reports (`phase2_static_cfg.md`–`phase6_ci_quality_gate.md`), shared RTM, and live demo runbooks. | 1 | 3 | **3** | **Low** |
 | **PJ-02** | CI pipeline fails on main branch immediately prior to submission | Project | 3 | 5 | 15 | **High** | Strict GitHub branch protection; zero-bypass 5-job quality gate workflow; local dry-run verification script. | 1 | 4 | **4** | **Low** |
 
 ---
