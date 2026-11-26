@@ -98,7 +98,7 @@ class HelpdeskUser:
             return True
         if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION:
             return False
-        if self.user.is_staff:
+        if self.user.is_staff and self.user.is_active:
             return True
         allow_non_staff = helpdesk_settings.HELPDESK_ALLOW_NON_STAFF_TICKET_UPDATE
         if callable(allow_non_staff):

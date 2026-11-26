@@ -363,4 +363,17 @@ def test_get_allowed_kb_categories_and_assigned_items(monkeypatch):
     assert huser.get_assigned_kb_items() == []
 
 
+def test_inactive_staff_user_denied_full_access():
+    """
+    Security Defect (Issue #4): Inactive staff accounts must not have full access.
+    Reproducing test: demonstrates vulnerability on unpatched baseline.
+    """
+    user = MockUser(is_superuser=False, is_staff=True, is_active=False)
+    huser = HelpdeskUser(user)
+    assert huser.has_full_access() is False, (
+        "Security defect: Inactive staff accounts must not be granted full access."
+    )
+
+
+
 

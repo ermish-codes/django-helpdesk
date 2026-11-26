@@ -157,7 +157,7 @@ class ASTPermissionLifecycleMutator:
             # 3. Staff permission inversion
             def apply_perm_staff(src: str) -> str:
                 res, count = re.subn(
-                    r"if\s+self\.user\.is_staff:\s*return\s+True",
+                    r"if\s+self\.user\.is_staff(?:\s+and\s+self\.user\.is_active)?:\s*return\s+True",
                     "if self.user.is_staff:\n            return False",
                     src
                 )
