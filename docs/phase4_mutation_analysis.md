@@ -10,21 +10,21 @@
 
 ## 1. Executive Summary
 
-In Phase 4, we designed and executed systematic mutation analysis across `django-helpdesk`'s core business-logic modules ([`src/helpdesk/user.py`](file:///e:/sqe/django-helpdesk/src/helpdesk/user.py), [`src/helpdesk/update_ticket.py`](file:///e:/sqe/django-helpdesk/src/helpdesk/update_ticket.py), and [`src/helpdesk/models.py`](file:///e:/sqe/django-helpdesk/src/helpdesk/models.py)).
+In Phase 4, we designed and executed systematic mutation analysis across `django-helpdesk`'s core business-logic modules ([`src/helpdesk/user.py`](src/helpdesk/user.py), [`src/helpdesk/update_ticket.py`](src/helpdesk/update_ticket.py), and [`src/helpdesk/models.py`](src/helpdesk/models.py)).
 
 ### Key Results
 1. **Windows Platform Safeguard & Tooling Selection:**
    - Standard `mutmut` was tested and failed at import time natively on Windows with `ModuleNotFoundError: No module named 'resource'` due to POSIX dependency requirements.
    - Per our execution safeguards, rather than patching `mutmut`, we installed `cosmic-ray==8.9.0` and engineered a deterministic, cross-platform AST mutation engine (`tests/team/mutation/mutation_engine.py`) using Python 3.12's standard `ast` module.
 2. **Two Custom Domain Mutation Operators (`tests/team/mutation/custom_mutators.py`):**
-   - **Operator 1 (`BoundaryLimitMutator`):** Mutates priority bounds ($1 \le P \le 5$) and title character truncation limits ($200 \to 196$, $200 \to 200$, omission) in [models.py:647-648](file:///e:/sqe/django-helpdesk/src/helpdesk/models.py#L647-L648).
-   - **Operator 2 (`PermissionLifecycleMutator`):** Flips superuser, staff, and per-queue permissions in [user.py](file:///e:/sqe/django-helpdesk/src/helpdesk/user.py) and corrupts ticket lifecycle state transitions and FollowUp audit trails in [update_ticket.py:152-180](file:///e:/sqe/django-helpdesk/src/helpdesk/update_ticket.py#L152-L180).
+   - **Operator 1 (`BoundaryLimitMutator`):** Mutates priority bounds ($1 \le P \le 5$) and title character truncation limits ($200 \to 196$, $200 \to 200$, omission) in [models.py:647-648](src/helpdesk/models.py#L647-L648).
+   - **Operator 2 (`PermissionLifecycleMutator`):** Flips superuser, staff, and per-queue permissions in [user.py](src/helpdesk/user.py) and corrupts ticket lifecycle state transitions and FollowUp audit trails in [update_ticket.py:152-180](src/helpdesk/update_ticket.py#L152-L180).
    - **Custom Operator Kill Rate:** **14 / 14 (100.0% Killed)**.
 3. **Comprehensive Mutant Triage & Test Strengthening:**
    - Evaluated **50 total mutants** across standard AST operators (ROR, LCR, BCR, UOI, RVR) and custom domain operators.
    - Identified and triaged **18 surviving mutants** across three formal SQE categories: *Equivalent*, *Missing Test*, and *Weak Assertion*.
    - Strengthened the unit test suite from 77 to **84 tests**, successfully killing 7 previously surviving mutants and raising the raw mutation score from **50.0% to 64.0%**, and the adjusted mutation score (excluding equivalent mutants) to **80.0%**.
-   - On the primary business-rule module [`src/helpdesk/user.py`](file:///e:/sqe/django-helpdesk/src/helpdesk/user.py), the mutation score reached **100.0% (18/18 killed)**.
+   - On the primary business-rule module [`src/helpdesk/user.py`](src/helpdesk/user.py), the mutation score reached **100.0% (18/18 killed)**.
 
 ---
 
@@ -139,7 +139,7 @@ The table below provides a formal SQE triage classification for all 18 surviving
 
 ## 5. Test Suite Strengthening Evidence
 
-To kill the 7 killable mutants identified during the initial run, we added 7 dedicated unit test cases across [`test_br01_boundaries.py`](file:///e:/sqe/django-helpdesk/tests/team/unit/test_br01_boundaries.py) and [`test_br04_state_transitions.py`](file:///e:/sqe/django-helpdesk/tests/team/unit/test_br04_state_transitions.py):
+To kill the 7 killable mutants identified during the initial run, we added 7 dedicated unit test cases across [`test_br01_boundaries.py`](tests/team/unit/test_br01_boundaries.py) and [`test_br04_state_transitions.py`](tests/team/unit/test_br04_state_transitions.py):
 
 1. **`test_model_save_truncates_title_exceeding_200_chars` (strengthened):** Kills `CUSTOM-BND-01`, `CUSTOM-BND-02`, and `CUSTOM-BND-04` by asserting exact 197-character prefix slice + `"..."`.
 2. **`test_user_settings_str_representation` (added):** Kills `STD-MODELS-253` by verifying `str(settings) == f"Preferences for {user}"`.

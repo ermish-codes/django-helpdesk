@@ -14,7 +14,7 @@ In Phase 5, Member 1 automated and validated the primary ticket lifecycle end-to
 
 ### Key Architectural Highlights
 1. **Self-Contained & Deterministic:**
-   - Both test suites ([`tests/team/e2e/test_uc01_ticket_submission.py`](file:///e:/sqe/django-helpdesk/tests/team/e2e/test_uc01_ticket_submission.py) and [`tests/team/e2e/test_uc02_resolve_close.py`](file:///e:/sqe/django-helpdesk/tests/team/e2e/test_uc02_resolve_close.py)) automatically start an ephemeral live Django HTTP server via `live_server` with transactional database isolation (`@pytest.mark.django_db(transaction=True)`).
+   - Both test suites ([`tests/team/e2e/test_uc01_ticket_submission.py`](tests/team/e2e/test_uc01_ticket_submission.py) and [`tests/team/e2e/test_uc02_resolve_close.py`](tests/team/e2e/test_uc02_resolve_close.py)) automatically start an ephemeral live Django HTTP server via `live_server` with transactional database isolation (`@pytest.mark.django_db(transaction=True)`).
    - Uses `os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"` to permit concurrent synchronous Playwright API interactions and Django ORM assertions without deadlocks.
    - Fully automated and portable: runs natively on local Windows workstations and identically in Linux CI environments (`ubuntu-latest`) without requiring a pre-existing manual server process.
 2. **Robust Multi-Form DOM Selector Strategy:**
@@ -45,8 +45,8 @@ In Phase 5, Member 1 automated and validated the primary ticket lifecycle end-to
 
 ## 3. UC-01 Detailed Implementation: Ticket Submission
 
-**File:** [`tests/team/e2e/test_uc01_ticket_submission.py`](file:///e:/sqe/django-helpdesk/tests/team/e2e/test_uc01_ticket_submission.py)  
-**Target View:** [`src/helpdesk/views/public.py`](file:///e:/sqe/django-helpdesk/src/helpdesk/views/public.py) (`create_ticket`, `PublicTicketForm`)  
+**File:** [`tests/team/e2e/test_uc01_ticket_submission.py`](tests/team/e2e/test_uc01_ticket_submission.py)  
+**Target View:** [`src/helpdesk/views/public.py`](src/helpdesk/views/public.py) (`create_ticket`, `PublicTicketForm`)  
 **Actors:** Customer (`sam`), Support Queue (`network-support`)
 
 ```mermaid
@@ -95,8 +95,8 @@ sequenceDiagram
 
 ## 4. UC-02 Detailed Implementation: Resolve and Close Ticket Lifecycle
 
-**File:** [`tests/team/e2e/test_uc02_resolve_close.py`](file:///e:/sqe/django-helpdesk/tests/team/e2e/test_uc02_resolve_close.py)  
-**Target View:** [`src/helpdesk/views/staff.py`](file:///e:/sqe/django-helpdesk/src/helpdesk/views/staff.py) (`view_ticket`, `TicketOptionForm`)  
+**File:** [`tests/team/e2e/test_uc02_resolve_close.py`](tests/team/e2e/test_uc02_resolve_close.py)  
+**Target View:** [`src/helpdesk/views/staff.py`](src/helpdesk/views/staff.py) (`view_ticket`, `TicketOptionForm`)  
 **Actors:** Staff (`alice`), Target Ticket (`Ticket #1`)
 
 ```mermaid
@@ -150,7 +150,7 @@ sequenceDiagram
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
 django: version: 6.1.3, settings: tests.test_settings (from ini)
-rootdir: E:\sqe\django-helpdesk
+rootdir: .
 configfile: pytest.ini
 plugins: cov-7.1.0, django-4.14.0, playwright-0.10.0
 collected 10 items

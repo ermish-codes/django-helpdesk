@@ -46,9 +46,9 @@ To select the most rigorous and non-trivial business-rule function for CFG const
 
 | Candidate Function | Source File & Lines | Business Rule & Requirement | McCabe $V(G)$ | Cognitive Complexity | Decision & Selection Justification |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **`HelpdeskUser.has_full_access`** | [src/helpdesk/user.py:96-108](file:///e:/sqe/django-helpdesk/src/helpdesk/user.py#L96-L108) | **BR-03 / FR-05:** Multi-Condition Staff & Queue Guard | **7** | **5** | **SELECTED (Primary):** Highly non-trivial multi-branch function with short-circuit Boolean logic (`and`), callable validation, and multiple returns. Directly feeds Phase 3 MCC & MC/DC truth tables. |
-| **`get_and_set_ticket_status`** | [src/helpdesk/update_ticket.py:152-180](file:///e:/sqe/django-helpdesk/src/helpdesk/update_ticket.py#L152-L180) | **BR-04 / FR-06, FR-07:** State Machine Lifecycle & FollowUp | **5** | **6** | **SELECTED (Secondary):** Sequential nested branching verifying ticket status delta, title augmentation, and audit record creation. |
-| **`HelpdeskUser.can_access_ticket`** | [src/helpdesk/user.py:125-135](file:///e:/sqe/django-helpdesk/src/helpdesk/user.py#L125-L135) | **BR-02 / FR-04:** Ticket Ownership & Isolation | **4** | **3** | Single-expression compound boolean return (`or` / `and`). Suitable for unit tests, but less visual flow divergence than `has_full_access`. |
+| **`HelpdeskUser.has_full_access`** | [src/helpdesk/user.py:96-108](src/helpdesk/user.py#L96-L108) | **BR-03 / FR-05:** Multi-Condition Staff & Queue Guard | **7** | **5** | **SELECTED (Primary):** Highly non-trivial multi-branch function with short-circuit Boolean logic (`and`), callable validation, and multiple returns. Directly feeds Phase 3 MCC & MC/DC truth tables. |
+| **`get_and_set_ticket_status`** | [src/helpdesk/update_ticket.py:152-180](src/helpdesk/update_ticket.py#L152-L180) | **BR-04 / FR-06, FR-07:** State Machine Lifecycle & FollowUp | **5** | **6** | **SELECTED (Secondary):** Sequential nested branching verifying ticket status delta, title augmentation, and audit record creation. |
+| **`HelpdeskUser.can_access_ticket`** | [src/helpdesk/user.py:125-135](src/helpdesk/user.py#L125-L135) | **BR-02 / FR-04:** Ticket Ownership & Isolation | **4** | **3** | Single-expression compound boolean return (`or` / `and`). Suitable for unit tests, but less visual flow divergence than `has_full_access`. |
 
 ---
 
@@ -303,7 +303,7 @@ Aggregated across all 12 functions in `src/helpdesk/user.py`:
 
 ## 8. Secondary Target Function: `get_and_set_ticket_status`
 
-To satisfy cross-workflow verification (**BR-04: State Machine Lifecycle**), we also analyzed `get_and_set_ticket_status` in [src/helpdesk/update_ticket.py:152-180](file:///e:/sqe/django-helpdesk/src/helpdesk/update_ticket.py#L152-L180):
+To satisfy cross-workflow verification (**BR-04: State Machine Lifecycle**), we also analyzed `get_and_set_ticket_status` in [src/helpdesk/update_ticket.py:152-180](src/helpdesk/update_ticket.py#L152-L180):
 
 ### 8.1 Source Code Snippet
 ```python

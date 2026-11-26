@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 test.use({ storageState: 'playwright/.auth/customer.json' });
 
@@ -85,5 +85,28 @@ test.describe('UC-05: Unauthorized Access and Customer Isolation (RBAC)', () => 
     const url = page.url();
     expect(url).toContain('/login/');
   });
+  test.describe('Staff Access Control', () => {
+  // Staff ke liye auth state set karo
+  test.use({ storageState: 'playwright/.auth/staff.json' });
+
+  test('Staff (alice) CAN access staff dashboard', async ({ page }) => {
+    const response = await page.goto('/tickets/');
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page.locator('body')).toContainText(/tickets|dashboard/i);
+  });
+
+  test('Staff (alice) CAN access Django admin index (is_staff=True)', async ({ page }) => {
+    const resp = await page.goto('/admin/');
+    expect(resp?.status()).toBeLessThan(400);
+  });
+
+  test('Staff (alice) CANNOT access superuser-only user management', async ({ page }) => {
+    const resp = await page.goto('/admin/auth/user/');
+    const status = resp?.status() ?? 0;
+    const url = page.url();
+    const isBlocked = status === 403 || status === 404 || url.includes('/login/');
+    expect(isBlocked).toBeTruthy();
+  });
+});
 
 });

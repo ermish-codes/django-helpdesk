@@ -23,6 +23,7 @@ from helpdesk.models import Queue, Ticket
 
 os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"
 User = get_user_model()
+DEFAULT_PASSWORD = os.environ.get("HELPDESK_STAFF_PASS", "Pa33w0rd")
 
 
 @pytest.fixture
@@ -31,12 +32,12 @@ def test_setup(db):
     customer = User.objects.create_user(
         username="sam",
         email="sam@example.com",
-        password="Pa33w0rd",
+        password=DEFAULT_PASSWORD,
     )
     staff = User.objects.create_user(
         username="alice",
         email="alice@example.com",
-        password="Pa33w0rd",
+        password=DEFAULT_PASSWORD,
         is_staff=True,
     )
     support_queue = Queue.objects.create(
@@ -51,11 +52,12 @@ def test_setup(db):
     }
 
 
-def login_user(page, live_server, username="sam", password="Pa33w0rd"):
+def login_user(page, live_server, username="sam", password=None):
     """Helper to authenticate a user via the helpdesk login form."""
+    pwd = password or DEFAULT_PASSWORD
     page.goto(f"{live_server.url}/login/?next=/tickets/submit/")
     page.fill('input[name="username"]', username)
-    page.fill('input[name="password"]', password)
+    page.fill('input[name="password"]', pwd)
     page.get_by_role("button", name="Log in").click()
     page.wait_for_url(lambda url: "/login/" not in url, timeout=10000)
 

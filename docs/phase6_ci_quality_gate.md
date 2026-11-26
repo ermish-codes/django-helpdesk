@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Pipeline Philosophy
 
-In Phase 6, Member 1 engineered and verified an industrial-grade **Zero-Bypass CI Quality Gate** implemented via GitHub Actions ([`.github/workflows/ci-quality-gate.yml`](file:///e:/sqe/django-helpdesk/.github/workflows/ci-quality-gate.yml)).
+In Phase 6, Member 1 engineered and verified an industrial-grade **Zero-Bypass CI Quality Gate** implemented via GitHub Actions ([`.github/workflows/ci-quality-gate.yml`](.github/workflows/ci-quality-gate.yml)).
 
 ### Strict Zero-Bypass Rules
 In strict accordance with the SE3002 rubric:
