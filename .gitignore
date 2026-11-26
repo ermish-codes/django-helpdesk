@@ -55,11 +55,33 @@ yarn-error.log
 # === now ignore vendor files ===
 src/helpdesk/static/helpdesk/vendor/*
 
-# === make rundemo ===
-uv.lock
+# Database files
 demodesk/db.sqlite3
+*.sqlite3
+*.sqlite
+*.db
+test.db
+
 
 # Development files
 .vscode/
 .cursor/
 .devcontainer/
+
+# Virtual Environment
+venv/
+.venv/
+
+# SonarQube & Coverage
+.scannerwork/
+coverage.xml
+htmlcov/
+.coverage*
+
+# Mutation testing
+.mutmut-cache/
+
+# Local assignment notes & PDF
+context.md
+PDF SQE_Final_Project Fall 2026.pdf
+*.pdf
