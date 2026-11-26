@@ -1,0 +1,271 @@
+# =============================================================================
+# SE3002 SQE Zero-Bypass CI Quality Gate (GitHub Actions)
+#
+# Enforces:
+# - Strict Zero-Bypass Policy: Zero continue-on-error, zero || true, zero exit 0.
+# - Job 1: Static Analysis, Linter & Secret Hygiene (Flake8, Ruff, Secret Scan).
+# - Job 2: White-Box Unit Tests & 95%+ Branch Coverage Gate (86 Tests).
+# - Job 3: Mutation Testing Quality Gate (14 Custom Operators, 75%+ Adjusted Score).
+# - Job 4: REST API & OpenAPI Data Generator Gate (Live Server, 30 Tests).
+# - Job 5: Playwright Python E2E Use Cases (UC-01 & UC-02, 10 Scenarios).
+# - Job 6: Playwright TypeScript E2E Suite (M2/M3: UC-03, UC-04, RBAC, Accessibility).
+#
+# Note on SonarQube:
+# Per SE3002 assignment instructions, SonarQube analysis is executed locally against
+# SonarQube 9.9.8 LTS (running on localhost:9000). CI validates code hygiene, runs
+# flake8/ruff, verifies zero hardcoded tokens in sonar-project.properties, and gates
+# code coverage via pytest-cov with XML artifact export.
+# =============================================================================
+
+name: CI Quality Gate (SE3002 Team Zero-Bypass)
+
+on:
+  push:
+    branches:
+      - main
+      - 'm1/**'
+      - 'demo/**'
+  pull_request:
+    branches:
+      - main
+      - 'm1/**'
+      - 'demo/**'
+
+concurrency:
+  group: ci-quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # =========================================================================
+  # JOB 1: Static Analysis, Linter & Secret Hygiene Gate
+  # =========================================================================
+  lint-and-hygiene:
+    name: "Static Analysis & Hygiene Gate"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Linting Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 ruff
+
+      - name: Check Critical Syntax & Undefined Variables (Flake8)
+        run: |
+          flake8 src/helpdesk/user.py src/helpdesk/update_ticket.py tests/team/ \
+            --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Fast Code Quality & Linter Inspection (Ruff)
+        run: |
+          ruff check src/helpdesk/user.py src/helpdesk/update_ticket.py tests/team/ --select=E9,F63,F7,F82
+
+      - name: Verify SonarQube Properties Secret Hygiene
+        run: |
+          echo "Auditing sonar-project.properties for hardcoded secrets or tokens..."
+          if grep -E "sqp_|sonar\.login\s*=\s*\S+|token\s*=" sonar-project.properties; then
+            echo "[ERROR] Hardcoded SonarQube credentials detected in sonar-project.properties!"
+            exit 1
+          fi
+          echo "[SUCCESS] Zero hardcoded secrets detected in SonarQube configuration."
+
+  # =========================================================================
+  # JOB 2: White-Box Unit Tests & 95%+ Branch Coverage Gate
+  # =========================================================================
+  unit-test-coverage:
+    name: "Unit Tests & Branch Coverage Gate"
+    needs: lint-and-hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Package & Unit Test Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-django pytest-cov
+
+      - name: Run 84 White-Box Unit Tests with Branch Coverage Gate
+        run: |
+          pytest tests/team/unit/ \
+            --cov=helpdesk.user \
+            --cov-branch \
+            --cov-fail-under=95 \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml
+
+      - name: Upload XML Coverage Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+          retention-days: 7
+
+  # =========================================================================
+  # JOB 3: Mutation Testing Quality Gate (Custom Operators & 75%+ Score)
+  # =========================================================================
+  mutation-gate:
+    name: "Mutation Testing Quality Gate"
+    needs: unit-test-coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Package & Test Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-django
+
+      - name: Verify Baseline Unit Tests Pass
+        run: |
+          pytest tests/team/unit/ -q
+
+      - name: Execute Mutation Engine Quality Gate
+        run: |
+          python tests/team/mutation/mutation_engine.py --fail-under-adj 75.0 --fail-under-raw 60.0
+
+  # =========================================================================
+  # JOB 4: REST API & OpenAPI Data Generator Tests
+  # =========================================================================
+  api-datagen-tests:
+    name: "REST API & Test Data Generator Gate"
+    needs: unit-test-coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-django requests pyyaml
+
+      - name: Validate OpenAPI EP/BVA Test Data Generator
+        run: |
+          python tests/team/datagen/generate_test_data.py
+
+      - name: Initialize Demo Database & Fixtures
+        run: |
+          python manage.py migrate --no-input
+          python manage.py demo_data --reset
+
+      - name: Launch Live API Server & Execute API Suite
+        env:
+          HELPDESK_STAFF_USER: "admin"
+          HELPDESK_STAFF_PASS: "Pa33w0rd"
+          HELPDESK_CUSTOMER_USER: "sam"
+          HELPDESK_CUSTOMER_PASS: "Pa33w0rd"
+        run: |
+          python manage.py runserver 8000 &
+          SERVER_PID=$!
+          sleep 5
+          pytest tests/team/api/test_ticket_api.py -v
+          kill $SERVER_PID
+
+  # =========================================================================
+  # JOB 5: Playwright End-to-End Use Cases (UC-01 & UC-02)
+  # =========================================================================
+  playwright-e2e:
+    name: "Playwright E2E Use Cases (UC-01 & UC-02)"
+    needs: unit-test-coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Package & E2E Test Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+
+      - name: Install Chromium with OS System Dependencies
+        run: |
+          playwright install chromium --with-deps
+
+      - name: Execute Playwright Python E2E Test Suite (10 Scenarios)
+        run: |
+          pytest tests/team/e2e/test_uc01_ticket_submission.py tests/team/e2e/test_uc02_resolve_close.py -v
+
+  # =========================================================================
+  # JOB 6: Playwright TypeScript E2E Suite (Member 2 & 3: UC-03, UC-04, RBAC)
+  # =========================================================================
+  playwright-ts-e2e:
+    name: "Playwright TypeScript E2E Suite (M2/M3)"
+    needs: unit-test-coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Backend & Initialize Demo Database
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          python manage.py migrate --no-input
+          python manage.py demo_data --reset
+
+      - name: Launch Background Live Server
+        run: |
+          python manage.py runserver 8000 &
+          sleep 5
+
+      - name: Install Node Dependencies & Playwright Browsers
+        run: |
+          cd tests/team/e2e
+          npm install
+          npx playwright install chromium --with-deps
+
+      - name: Execute Member 2 & 3 Playwright TypeScript Suite
+        env:
+          HELPDESK_STAFF_USER: "admin"
+          HELPDESK_STAFF_PASS: "Pa33w0rd"
+          HELPDESK_CUSTOMER_USER: "sam"
+          HELPDESK_CUSTOMER_PASS: "Pa33w0rd"
+        run: |
+          cd tests/team/e2e
+          npx playwright test --workers=1

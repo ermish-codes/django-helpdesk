@@ -52,7 +52,7 @@ Testing techniques and depths are determined based on assessed risk levels from 
 ---
 
 ## 5. Test Data Strategy
-- **Synthetic Test Datasets:** Generated programmatically via [tests/team/datagen/generate_test_data.py](file:///d:/SQE_PROJECT/se3002-helpdesk/tests/team/datagen/generate_test_data.py) based on constraints extracted from OpenAPI schema (`tests/team/datagen/generated_data.json`).
+- **Synthetic Test Datasets:** Generated programmatically via [tests/team/datagen/generate_test_data.py](tests/team/datagen/generate_test_data.py) based on constraints extracted from OpenAPI schema (`tests/team/datagen/generated_data.json`).
 - **Standard Personas & Seed Accounts:**
   - `admin` (Staff / Superuser administrator, `is_staff=True`)
   - `sam` (Customer / External user, `is_staff=False`)
@@ -97,4 +97,4 @@ Testing techniques and depths are determined based on assessed risk levels from 
 ---
 
 ## 10. Risks
-Detailed product and project risks, their likelihood, impact, and mitigation strategies are documented in the [Risk Register](file:///d:/SQE_PROJECT/se3002-helpdesk/docs/risk_register.md).
+Detailed product and project risks, their likelihood, impact, and mitigation strategies are documented in the [Risk Register](docs/risk_register.md).

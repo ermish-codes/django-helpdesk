@@ -45,6 +45,11 @@ Install `django-helpdesk` and its core dependencies in editable mode:
 pip install -e .
 ```
 
+To install all testing dependencies (including `pytest`, `pytest-django`, `pytest-cov`, `coverage`, and `pytest-playwright`):
+```bash
+pip install -e ".[test]"
+```
+
 ---
 
 ## 4. Database Setup & Seeding
