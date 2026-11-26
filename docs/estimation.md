@@ -66,6 +66,6 @@ Effort is estimated in person-hours across three probabilistic scenarios:
    The recorded actual effort ($36.0\text{ hrs}$) closely tracked the PERT weighted expectation ($36.50\text{ hrs}$), well within the $\pm 10\%$ target accuracy threshold.
 2. **Platform Abstraction & Tooling Friction (WP-04 & WP-06):**
    - In WP-04, `mutmut` failed on Windows due to POSIX `os.fork()`. Proactively implementing a dedicated Python AST mutation engine kept actual hours ($7.5\text{ hrs}$) within $0.17\text{ hrs}$ of expected.
-   - In WP-06, CI execution surfaced runner-specific issues (`sys.executable` vs hardcoded virtualenv path; detached `runserver` SQLite database locking). Resolving these by moving to in-memory DRF `APIClient` required an extra $0.5\text{ hr}$ of debugging, offset by time saved during automated test runs.
+   - In WP-06, CI execution surfaced runner-specific issues (`sys.executable` vs hardcoded virtualenv path; detached `runserver` SQLite database locking). Resolving these by synchronizing `demo_data --reset` before starting `runserver 8000` for `requests`-based API tests required approximately $0.5\text{ hr}$ of debugging, offset by time saved during automated test runs.
 3. **White-Box Coverage Efficiency (WP-03):**
    Using structured decision tables and MCC truth tables accelerated unit test authoring, allowing 84 tests covering all 4 business rules to complete in $8.5\text{ hrs}$ with 100% target branch coverage.

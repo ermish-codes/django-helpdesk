@@ -10,7 +10,7 @@ This repository establishes the baseline for the SE3002 project using `django-he
 - **Team Repository URL:** [https://github.com/ermish-codes/django-helpdesk.git](https://github.com/ermish-codes/django-helpdesk.git)
 - **License:** BSD-3-Clause (confirmed via `LICENSE`)
 - **Baseline Branch:** `main`
-- **Baseline Commit Hash:** `81264812faa16c8a95f59c60a574ba0109c84b57`
+- **Baseline Commit Hash:** `aa36108baf4c1f8fa2678176d72ef4b34b86d08a`
 
 ---
 
