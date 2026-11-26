@@ -170,5 +170,5 @@ To reproduce these exact results during the oral viva examination:
 .\venv\Scripts\pytest.exe tests/team/unit/ --cov=src/helpdesk/user.py --cov=src/helpdesk/update_ticket.py --cov-branch --cov-report=term-missing
 
 # 4. Trigger SonarScanner to refresh SonarQube dashboard
-E:\sonar-scanner\bin\sonar-scanner.bat "-Dsonar.host.url=http://localhost:9000" "-Dsonar.login=sqp_705f76e60cacc30a478eea7c4c6e77f4c2f54766"
+sonar-scanner "-Dsonar.host.url=http://localhost:9000" "-Dsonar.login=${SONAR_TOKEN:-<YOUR_SONAR_TOKEN>}"
 ```

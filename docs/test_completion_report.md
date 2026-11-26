@@ -28,26 +28,33 @@ Requirements traceability is now **100.0% Complete (8 of 8 FRs verified; 4 of 4 
 
 ### 2.1 In Scope (Tested & Verified)
 
-| Area | Test Level | Test Count | Pass Rate / Metric | Status | Ownership |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **White-Box Unit Tests (BR-01 to BR-04)** | White-Box Unit | 84 tests | 100% PASS (11.64s)<br>99.03% Branch Coverage | **PASS** ✅ | Member 1 |
-| **SonarQube Static Analysis (LTS 9.9.8)** | Static AST / CFG | Full Scan | 31.4% Coverage (+1,782 lines)<br>100% on `user.py`<br>0 Blocker/Critical Bugs | **PASS** ✅ | Member 1 |
-| **Mutation Testing (AST Engine)** | Fault Injection | 14 Custom + 36 Standard | 100% Custom Killed (14/14)<br>80.0% Adjusted Mutation Score | **PASS** ✅ | Member 1 |
-| **Playwright E2E (UC-01 & UC-02)** | E2E Browser | 10 scenarios | 100% PASS (32.99s)<br>Dual UI + ORM DB Assertions | **PASS** ✅ | Member 1 |
-| **GitHub Actions Zero-Bypass CI Gate** | CI/CD Automation | 5 Jobs | 5/5 Jobs PASS (0 bypasses)<br>Blocked PR Rejection & Fix PR Verified | **PASS** ✅ | Member 1 |
-| **API Functional Tests (WF1 + WF2)** | Integration / API | 29 tests | 100% PASS (8.13s)<br>In-Memory DRF `APIClient` | **PASS** ✅ | Member 2 |
-| **Failure & Recovery (Atomicity)** | Fault Injection | 1 test | 100% PASS (Atomic rollback verified) | **PASS** ✅ | Member 2 |
-| **OpenAPI EP/BVA Data Generator** | Spec-Driven Unit | 11 param sets | 100% Schema Constraint Validation PASS | **PASS** ✅ | Member 2 |
-| **Total Automated Tests** | | **138 tests** | **100% Pass Rate across all executed test suites** | **PASS** ✅ | **Team** |
+| Layer | Area | Test Level | Test Count | Pass Rate / Metric | Status | Ownership |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Unit** | **White-Box Unit Tests (BR-01 to BR-04)** | White-Box Unit | 84 tests | 100% PASS (11.64s)<br>99.03% Branch Coverage | **PASS** ✅ | Member 1 |
+| **Static** | **SonarQube Static Analysis (LTS 9.9.8)** | Static AST / CFG | Full Scan | 31.4% Coverage (+1,782 lines)<br>100% on `user.py`<br>0 Blocker/Critical Bugs | **PASS** ✅ | Member 1 |
+| **Mutation** | **Mutation Testing (AST Engine)** | Fault Injection | 14 Custom + 36 Standard | 100% Custom Killed (14/14)<br>80.0% Adjusted Mutation Score | **PASS** ✅ | Member 1 |
+| **E2E (UI)** | **Playwright E2E (UC-01 & UC-02)** | E2E Browser (Python) | 10 scenarios | 100% PASS (32.99s)<br>Dual UI + ORM DB Assertions | **PASS** ✅ | Member 1 |
+| **CI/CD** | **GitHub Actions Zero-Bypass CI Gate** | CI/CD Automation | 6 Jobs | 6/6 Jobs PASS (0 bypasses)<br>Blocked PR Rejection & Fix PR Verified | **PASS** ✅ | Member 1 |
+| **API** | **API Functional Tests (WF1 + WF2)** | Integration / API | 29 tests | 100% PASS (Live Server REST API via `requests`) | **PASS** ✅ | Member 2 |
+| **API** | **Failure & Recovery (Atomicity)** | Fault Injection | 1 test | 100% PASS (Atomic rollback verified) | **PASS** ✅ | Member 2 |
+| **Unit** | **OpenAPI EP/BVA Data Generator** | Spec-Driven Unit | 11 param sets | 100% Schema Constraint Validation PASS | **PASS** ✅ | Member 2 |
+| **API** | **Defect Documentation Tests** | API / Integration | 2 tests | 100% PASS (DEF-01 and DEF-02 documented) | **PASS** ✅ | Member 2 |
+| **E2E (UI)** | **Playwright E2E (UC-03 & UC-04)** | E2E Browser (TypeScript) | 28 tests | 100% PASS (Staff Triage & Resolution flows) | **PASS** ✅ | Member 2 & 3 |
+| **Total** | **Consolidated Automated Suite** | **Multi-Layer** | **166 tests** | **100% Pass Rate across all executed test suites** | **PASS** ✅ | **Team** |
 
 ### 2.2 Out of Scope (Remaining Work Packages)
 
 | Area | Reason for Exclusion / Status | Owner | Expected Completion |
 | :--- | :--- | :---: | :---: |
-| **Playwright UC-03 & UC-04 (Staff Triage)** | Staff assignment and queue filtering browser tests. | Member 2 | Post-M1 integration |
-| **Usability & Accessibility (axe-core/Lighthouse)** | WCAG 2.1 AA audits and Lighthouse score evaluations. | Member 3 | Final Phase |
-| **DAST Security (OWASP ZAP / pip-audit)** | Automated DAST scanning against authenticated endpoints. | Member 3 | Final Phase |
-| **Performance Load Testing (k6 at 5 VUs)** | Verification of p95 $\le$ 500ms response time SLA. | Member 3 | Final Phase |
+| **White-Box Unit Tests (100% stmt/branch)** | Completed — see Member 1 Evidence (`tests/team/unit/`). | Member 1 | Completed ✅ |
+| **SonarQube Static Analysis** | Completed — see Member 1 Evidence (SonarQube 9.9.8 LTS). | Member 1 | Completed ✅ |
+| **Mutation Testing (`mutation_engine.py`)** | Completed — see Member 1 Evidence (14 custom operators, 100% killed). | Member 1 | Completed ✅ |
+| **Playwright UC-01 & UC-02 (Member 1 Use Cases)** | Completed — see Member 1 Evidence (`tests/team/e2e/test_uc01...`, `test_uc02...`). | Member 1 | Completed ✅ |
+| **Playwright UC-03 & UC-04 (Member 2/3 Use Cases)** | Completed — see Member 2/3 Evidence (TypeScript suite in `tests/team/e2e/`). | Member 2 & 3 | Completed ✅ |
+| **Usability & Accessibility (axe-core/Lighthouse)** | WCAG 2.1 AA audits and Lighthouse score evaluations in progress. | Member 3 | Final Phase |
+| **DAST Security (OWASP ZAP / pip-audit)** | Automated DAST scanning against authenticated endpoints in progress. | Member 3 | Final Phase |
+| **Performance Load Testing (k6 at 5 VUs)** | Verification of p95 $\le$ 500ms response time SLA in progress. | Member 3 | Final Phase |
+| **FR-05 Queue-Scoped Staff RBAC** | Upstream architectural limitation TB-04; REST API lacks queue permission checks for staff. | Member 2 | Documented; Web UI staff portal verification |
 
 ---
 
@@ -58,7 +65,7 @@ Requirements traceability is now **100.0% Complete (8 of 8 FRs verified; 4 of 4 
 | **100% Statement and Branch Coverage** | Coverage was 0.0% in SonarQube at baseline; critical authorization paths untested. | Authored 84 white-box unit tests in `tests/team/unit/`; achieved 100% branch coverage on runtime logic, 99.03% on `user.py`, and 31.4% overall in SonarQube. | **RESOLVED** ✅ |
 | **Mutation Testing on Windows** | `mutmut` failed with `ModuleNotFoundError: No module named 'resource'` due to Windows `os.fork()` absence. | Built cross-platform AST mutation runner (`mutation_engine.py`) with 14 custom domain operators; achieved 100% custom kill rate and 80.0% adjusted score. | **RESOLVED** ✅ |
 | **Playwright Browser Automation** | UC-01 and UC-02 browser automation scripts were missing from repository. | Built self-contained Playwright test suite in `tests/team/e2e/` with `live_server` and dual DOM + ORM database assertions (10/10 PASS). | **RESOLVED** ✅ |
-| **CI Quality Gate Split-Brain Server** | Detached background `runserver 8000 &` in CI caused SQLite file locks (`database is locked`) and 403 errors. | Refactored API test suite to in-memory DRF `APIClient` (`@pytest.mark.django_db`); eliminated detached processes and database contention entirely. | **RESOLVED** ✅ |
+| **CI Live Server Synchronization** | Detached background `runserver 8000 &` in CI caused SQLite file locks (`database is locked`) and 403 errors due to unsynchronized DB state. | Synchronized CI pipeline with `python manage.py demo_data --reset` prior to server boot, preserving Member 2's `requests`-based black-box API test harness intact. | **RESOLVED** ✅ |
 | **CI Cross-Platform Subprocess Path** | Mutation runner hardcoded Windows virtualenv path (`venv/Scripts/pytest.exe`), failing on Linux Ubuntu runners. | Replaced path with `sys.executable, "-m", "pytest"` and added pre-mutation baseline test verification step. | **RESOLVED** ✅ |
 
 ---
@@ -114,20 +121,55 @@ With all Member 1 mitigations implemented and verified, residual risk scores hav
 
 ## 7. Evidence Index
 
+### 7.1 Member 1 Evidence (Code Quality & CI Lead)
+
 | Evidence Artifact | Repository File Path | Key Verification / Output |
 | :--- | :--- | :--- |
-| **Static Analysis & CFG Report** | [`docs/phase2_static_cfg.md`](file:///E:/sqe/django-helpdesk/docs/phase2_static_cfg.md) | Control Flow Graphs ($V(G)=7$ and $V(G)=5$), McCabe formula reconciliation, SonarQube AST rules. |
-| **White-Box Unit & Coverage Report** | [`docs/phase3_unit_mcc_mcdc.md`](file:///E:/sqe/django-helpdesk/docs/phase3_unit_mcc_mcdc.md) | 84 unit tests, 16-row MCC truth table, minimal MC/DC pairs, 99.03% branch coverage, SonarQube 31.4%. |
-| **Mutation Testing Report** | [`docs/phase4_mutation_analysis.md`](file:///E:/sqe/django-helpdesk/docs/phase4_mutation_analysis.md) | 14 custom operators (100% killed), 18-mutant triage, 80.0% adjusted score, AST mutation runner. |
-| **Playwright E2E Report** | [`docs/phase5_e2e_use_cases.md`](file:///E:/sqe/django-helpdesk/docs/phase5_e2e_use_cases.md) | UC-01 & UC-02 10 scenarios, dual UI and Django ORM database validation, 100% pass in 32.99s. |
-| **CI Quality Gate Report** | [`docs/phase6_ci_quality_gate.md`](file:///E:/sqe/django-helpdesk/docs/phase6_ci_quality_gate.md) | 5-job GitHub Actions workflow, zero-bypass enforcement, Blocked PR and Fix PR verification runbooks. |
-| **GQM Measurement Framework** | [`docs/gqm_framework.md`](file:///E:/sqe/django-helpdesk/docs/gqm_framework.md) | 4 Goals, 10 Questions, 13 Metrics; 13/13 metrics quantitatively MET. |
-| **Requirements Traceability Matrix** | [`docs/rtm.md`](file:///E:/sqe/django-helpdesk/docs/rtm.md) | Full mapping: 8 FRs, 4 BRs, 84 unit tests, 14 mutation operators, 10 E2E tests, 29 API tests. |
-| **Three-Point PERT Estimation** | [`docs/estimation.md`](file:///E:/sqe/django-helpdesk/docs/estimation.md) | 10 work packages, PERT $E=36.50\text{h}$, actual $36.0\text{h}$, precision variance $-1.37\%$. |
-| **Risk Register** | [`docs/risk_register.md`](file:///E:/sqe/django-helpdesk/docs/risk_register.md) | 14 risks evaluated; pre-risk 180 mitigated to residual 53 (70.56% risk reduction). |
-| **Viva & Screenshot Checklist** | [`docs/demo_and_screenshots_checklist_m1.md`](file:///E:/sqe/django-helpdesk/docs/demo_and_screenshots_checklist_m1.md) | Step-by-step viva presentation runbook, exact one-liner commands, screenshot guide. |
-| **Member 1 AI-Use Running Log** | [`docs/ai_use_log_m1.md`](file:///E:/sqe/django-helpdesk/docs/ai_use_log_m1.md) | Full audit of AI assistance across Phases 0–7 in compliance with rubric Section 7. |
-| **Consolidated Member 1 Master Pack** | [`docs/member1_report_pack.md`](file:///E:/sqe/django-helpdesk/docs/member1_report_pack.md) | Comprehensive master submission deliverable ready for final report compilation. |
+| **Static Analysis & CFG Report** | [`docs/phase2_static_cfg.md`](docs/phase2_static_cfg.md) | Control Flow Graphs ($V(G)=7$ and $V(G)=5$), McCabe formula reconciliation, SonarQube AST rules. |
+| **White-Box Unit & Coverage Report** | [`docs/phase3_unit_mcc_mcdc.md`](docs/phase3_unit_mcc_mcdc.md) | 84 unit tests, 16-row MCC truth table, minimal MC/DC pairs, 99.03% branch coverage, SonarQube 31.4%. |
+| **Mutation Testing Report** | [`docs/phase4_mutation_analysis.md`](docs/phase4_mutation_analysis.md) | 14 custom operators (100% killed), 18-mutant triage, 80.0% adjusted score, AST mutation runner. |
+| **Playwright E2E Report (Python)** | [`docs/phase5_e2e_use_cases.md`](docs/phase5_e2e_use_cases.md) | UC-01 & UC-02 10 scenarios, dual UI and Django ORM database validation, 100% pass in 32.99s. |
+| **CI Quality Gate Report** | [`docs/phase6_ci_quality_gate.md`](docs/phase6_ci_quality_gate.md) | 6-job GitHub Actions workflow, zero-bypass enforcement, Blocked PR and Fix PR verification runbooks. |
+| **Viva & Screenshot Checklist** | [`docs/demo_and_screenshots_checklist_m1.md`](docs/demo_and_screenshots_checklist_m1.md) | Step-by-step viva presentation runbook, exact one-liner commands, screenshot guide. |
+| **Member 1 AI-Use Running Log** | [`docs/ai_use_log_m1.md`](docs/ai_use_log_m1.md) | Full audit of AI assistance across Phases 0–7 in compliance with rubric Section 7. |
+| **Consolidated Member 1 Master Pack** | [`docs/member1_report_pack.md`](docs/member1_report_pack.md) | Comprehensive master submission deliverable ready for final report compilation. |
+| **Unit Test Suite** | [`tests/team/unit/`](tests/team/unit/) | 84 automated white-box unit tests covering BR-01 through BR-04. |
+| **Mutation Testing Engine** | [`tests/team/mutation/mutation_engine.py`](tests/team/mutation/mutation_engine.py) | Standalone AST mutation engine with 14 custom domain-specific mutators. |
+| **Python Playwright Suite** | [`tests/team/e2e/test_uc01_ticket_submission.py`](tests/team/e2e/test_uc01_ticket_submission.py)<br>[`tests/team/e2e/test_uc02_resolve_close.py`](tests/team/e2e/test_uc02_resolve_close.py) | 10 Playwright scenarios for ticket submission and resolve/close lifecycles. |
+| **CI Quality Gate Workflow** | [`.github/workflows/ci-quality-gate.yml`](.github/workflows/ci-quality-gate.yml) | Canonical 6-job CI quality gate enforcing lint, coverage, mutation, API, and E2E gates. |
+
+### 7.2 Member 2 Evidence (Test Management Lead)
+
+| Evidence Artifact | Repository File Path | Key Verification / Output |
+| :--- | :--- | :--- |
+| **API Test Suite** | [`tests/team/api/test_ticket_api.py`](tests/team/api/test_ticket_api.py) | 29 functional tests covering boundaries, state locks, RBAC, and cross-workflow execution. |
+| **Failure Recovery Test** | [`tests/team/api/test_failure_recovery.py`](tests/team/api/test_failure_recovery.py) | Controlled mid-write database failure verifying transaction rollback and recovery atomicity. |
+| **Generated Test Data** | [`tests/team/datagen/generated_data.json`](tests/team/datagen/generated_data.json) | Equivalence Partitions and 3-point Boundary Values generated from OpenAPI schema. |
+| **Test Data Generator** | [`tests/team/datagen/generate_test_data.py`](tests/team/datagen/generate_test_data.py) | Dynamic schema parser deriving boundary values for priority, title, and status. |
+| **OpenAPI 3.0 Contract** | [`tests/team/openapi.yaml`](tests/team/openapi.yaml) | OpenAPI 3.0.3 specification defining endpoint schemas, parameters, and authentication. |
+| **Defect Log & RCA** | [`docs/defect_log.md`](docs/defect_log.md) | Log of DEF-01 and DEF-02 with 5-Whys, ASCII Ishikawa fishbone diagrams, CAPA, and Pareto analysis. |
+| **Weekly Progress Report** | [`docs/weekly_report_week1.md`](docs/weekly_report_week1.md) | Week 1 GQM metric tracking, task completion status, and control actions. |
+| **Setup & Baseline Guide** | [`BASELINE_AND_SETUP.md`](BASELINE_AND_SETUP.md) | Reproducible environment configuration, migration steps, and seed reset instructions. |
+
+### 7.3 Member 3 Evidence (E2E / Security / Performance Lead)
+
+| Evidence Artifact | Repository File Path | Key Verification / Output |
+| :--- | :--- | :--- |
+| **TypeScript Playwright E2E Suite** | [`tests/team/e2e/tests/`](tests/team/e2e/tests/) | 28 automated browser tests covering UC-03 (Staff Triage) and UC-04 (Queue Routing). |
+| **Playwright TS Configuration** | [`tests/team/e2e/playwright.config.ts`](tests/team/e2e/playwright.config.ts) | Playwright configuration with webServer orchestration and cross-browser fixtures. |
+| **Accessibility Audit Report** | `docs/accessibility_report.md` | axe-core and Lighthouse WCAG 2.1 AA audits (in progress). |
+| **DAST Security Report** | `docs/security_audit.md` | OWASP ZAP vulnerability assessments and dependency audit (in progress). |
+| **k6 Performance Suite** | `tests/team/performance/` | Load testing scripts targeting 5 concurrent VUs and p95 latency (in progress). |
+
+### 7.4 Shared Team Deliverables
+
+| Evidence Artifact | Repository File Path | Key Verification / Output |
+| :--- | :--- | :--- |
+| **IEEE 829 Test Plan** | [`docs/test_plan.md`](docs/test_plan.md) | IEEE 829 test plan establishing scope, environment, risk strategy, and exit criteria. |
+| **Risk Register** | [`docs/risk_register.md`](docs/risk_register.md) | $5 \times 5$ risk matrix evaluating product and project risks with mitigation techniques. |
+| **Requirements Traceability Matrix** | [`docs/rtm.md`](docs/rtm.md) | Bidirectional mapping of FR-01 through FR-08 to automated test functions. |
+| **Three-Point PERT Estimation** | [`docs/estimation.md`](docs/estimation.md) | Three-point PERT effort estimation across test engineering work packages. |
+| **GQM Measurement Framework** | [`docs/gqm_framework.md`](docs/gqm_framework.md) | 4 Goals, 10 Questions, 13 Metrics; quantitative verification dashboard. |
 
 ---
 

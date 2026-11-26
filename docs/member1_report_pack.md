@@ -348,7 +348,7 @@ Documented in `docs/gqm_framework.md` across 4 Goals, 10 Questions, and 13 Metri
 
 ## 8. Viva Voce & Live Demonstration Runbook
 
-During the project evaluation and viva defense, Member 1 will execute the following exact powershell one-liners from the repository root (`E:\sqe\django-helpdesk`):
+During the project evaluation and viva defense, Member 1 will execute the following exact powershell one-liners from the repository root:
 
 ```powershell
 # =========================================================================

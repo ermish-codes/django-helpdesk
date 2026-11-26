@@ -30,7 +30,7 @@ This running checklist documents the exact evidence screenshots to capture for o
 
 ## 2. Live Viva Demo One-Liners (Quick-Reference)
 
-Run these exact one-liners from `E:\sqe\django-helpdesk` in PowerShell during the viva presentation:
+Run these exact one-liners from the repository root directory in PowerShell during the viva presentation:
 
 ### Phase 1 & Setup Verification
 ```powershell
@@ -52,8 +52,8 @@ git status; git log --oneline -n 5
 # 3. Output McCabe complexity for secondary state transition function get_and_set_ticket_status
 .\venv\Scripts\python.exe -c "import ast; tree = ast.parse(open('src/helpdesk/update_ticket.py', encoding='utf-8').read()); [print(f'{n.name}: V(G) = {sum(isinstance(s, (ast.If, ast.While, ast.For, ast.ExceptHandler)) for s in ast.walk(n)) + sum(len(s.values)-1 for s in ast.walk(n) if isinstance(s, ast.BoolOp)) + 1}') for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'get_and_set_ticket_status']"
 
-# 4. Trigger SonarScanner locally with zero warnings (pass token via CLI)
-E:\sonar-scanner\bin\sonar-scanner.bat "-Dsonar.host.url=http://localhost:9000" "-Dsonar.login=sqp_705f76e60cacc30a478eea7c4c6e77f4c2f54766"
+# 4. Trigger SonarScanner locally with zero warnings (pass token via CLI or env var)
+sonar-scanner "-Dsonar.host.url=http://localhost:9000" "-Dsonar.login=$env:SONAR_TOKEN"
 ```
 
 ### Phase 3: White-Box Unit Testing & Coverage (Preview)
