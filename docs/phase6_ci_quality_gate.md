@@ -120,13 +120,18 @@ git commit -m "regress(user): bypass role checks for all authenticated users"
 git push origin demo/m1-blocked-pr
 ```
 
-#### Expected CI Failure Behavior
-- **Job 2 (`unit-test-coverage`) FAILS:**
+#### Observed CI Failure Behavior & Blocked PR Evidence
+
+## Blocked PR Evidence
+- **PR:** #14
+- **URL:** https://github.com/ermish-codes/django-helpdesk/pull/14
+- **Branch / Issue:** `demo/m1-blocked-pr` -> `main` (tracks Issue #12)
+- **CI:** FAILED (`Unit Tests & Branch Coverage Gate` — run `45870320235`, 34s; downstream `Mutation Testing Quality Gate`, `REST API`, `Playwright E2E`, `Playwright TypeScript E2E` skipped; `Static Analysis & Hygiene Gate` passed in 9s)
+- **Defect:** Replaced `if self.user.is_superuser:` with `if self.user.is_authenticated:` at `src/helpdesk/user.py:97`, granting full access to unauthorized non-staff/customer users.
+- **Unit Test Failure Details:**
   - `tests/team/unit/test_br03_boolean_permissions.py::test_mcc_truth_table_all_16_combinations` fails because non-staff customer `sam` is granted `has_full_access=True`.
   - Multiple test assertions in `test_customer_cannot_access_unassigned_private_tickets` fail.
-- **Job 3 (`mutation-gate`) FAILS:**
-  - `CUSTOM-PERM-01` and `CUSTOM-PERM-03` operators fail.
-- **Merge Status:** GitHub Pull Request shows **RED (Checks failed)** with the merge button blocked.
+- **Merge Status:** GitHub Pull Request shows **RED (Checks failed)** with downstream gates blocked.
 
 ---
 
@@ -163,25 +168,32 @@ git commit -m "fix(user): enforce active status check in has_full_access (Closes
 git push origin demo/m1-fix-pr
 ```
 
-#### Expected CI Resolution Behavior
-- **First Commit (Red):** CI pipeline fails on `unit-test-coverage`, documenting the vulnerability in GitHub Actions logs.
-- **Second Commit (Green):** CI pipeline runs all 5 jobs cleanly:
-  - `lint-and-hygiene`: PASSED
-  - `unit-test-coverage`: PASSED (85/85 tests passed, 99% branch coverage)
-  - `mutation-gate`: PASSED (14/14 custom mutants killed)
-  - `api-datagen-tests`: PASSED
-  - `playwright-e2e`: PASSED
-- **Merge Status:** Green checkmark appears; Pull Request displays `All checks have passed` and is ready to merge.
+#### Observed CI Resolution Behavior & Fix PR Evidence
+
+## Fix PR Evidence
+- **PR:** #15
+- **URL:** https://github.com/ermish-codes/django-helpdesk/pull/15
+- **Branch / Issue:** `demo/m1-fix-pr` -> `main` (Closes #13)
+- **CI:** 6/6 jobs SUCCESS (`CI Quality Gate (SE3002 Team Zero-Bypass)`, push run `45871134055` and PR run `45871828912`):
+  - `Static Analysis & Hygiene Gate`: PASSED (19s)
+  - `Unit Tests & Branch Coverage Gate`: PASSED (24s, 87/87 tests passed, 99.03% branch coverage)
+  - `REST API & Test Data Generator Gate`: PASSED (55s)
+  - `Playwright TypeScript E2E Suite (M2/M3)`: PASSED (2m27s)
+  - `Mutation Testing Quality Gate`: PASSED (2m27s, 14 custom operators executed)
+  - `Playwright E2E Use Cases (UC-01 & UC-02)`: PASSED (52s)
+- **Fix:** `is_active` guard enforced in `HelpdeskUser.has_full_access` (`if self.user.is_staff and self.user.is_active:` at `src/helpdesk/user.py:101`), reproducing unit test `test_inactive_staff_user_denied_full_access` added in `tests/team/unit/test_br03_boolean_permissions.py:366`, branch synced with `main`, and `CUSTOM-PERM-03` mutator regex updated in `tests/team/mutation/custom_mutators.py`.
+- **Timeline:** #14 opened first (RED), #15 opened after (GREEN).
+- **Merge Status:** Team CI Quality Gate passed 6/6 jobs cleanly.
 
 ---
 
 ## 5. Rubric Verification Summary
 
-- [x] **Zero `continue-on-error: true`:** Verified across all 5 jobs in `.github/workflows/ci-quality-gate.yml`.
+- [x] **Zero `continue-on-error: true`:** Verified across all 6 jobs in `.github/workflows/ci-quality-gate.yml`.
 - [x] **Zero `|| true` / exit workarounds:** Audited and absent.
 - [x] **Static Analysis / Secret Hygiene:** Flake8, Ruff, and regex token audit wired.
 - [x] **Branch Coverage Threshold ($\ge 95\%$):** Enforced via `--cov-fail-under=95`.
 - [x] **Mutation Score Threshold ($\ge 75\%$):** Enforced via `mutation_engine.py --fail-under-adj 75.0`.
 - [x] **API & Test Data Generator Integration:** Verified with live server on port 8000 and auth credentials.
-- [x] **Playwright E2E Integration:** Verified with Chromium headless across UC-01 & UC-02.
-- [x] **Two PR Demos Prepared:** Step-by-step Git runbooks documented for Blocked PR and Documented Fix PR.
+- [x] **Playwright E2E Integration:** Verified with Chromium headless across UC-01 & UC-02 plus TypeScript M2/M3 suite.
+- [x] **Two PR Demos Completed:** PR #14 (Blocked/RED) and PR #15 (Fixed/GREEN) live on GitHub and linked above.

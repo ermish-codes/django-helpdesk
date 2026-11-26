@@ -293,7 +293,7 @@ class MutationRunner:
                 if mutator.mutation_applied:
                     op_type, lineno, desc = mutator.mutation_applied
                     mutated_src = ast.unparse(mutated_tree)
-                    mutant_id = f"STD-{rel_path.split('/')[-1].split('.')[0].upper()}-{cand_id:03d}"
+                    mutant_id = f"STD-{Path(rel_path).stem.upper()}-{cand_id:03d}"
                     print(f"Running {mutant_id} ({op_type}) on line {lineno}: {desc}...")
                     res = self.execute_with_rollback(
                         file_path=target_file,
@@ -334,11 +334,8 @@ EQUIVALENT_MUTANTS = {
 
 
 def is_equivalent_mutant(res: MutationResult) -> bool:
-    """Classifies formally-proven equivalent mutants and static Django ORM model schema metadata."""
+    """Classifies formally-proven equivalent mutants listed in EQUIVALENT_MUTANTS."""
     if res.mutant_id in EQUIVALENT_MUTANTS:
-        return True
-    # Standard AST mutants in models.py outside Ticket.save that mutate model field metadata
-    if res.target_file.endswith("models.py") and res.line_number not in range(640, 665):
         return True
     return False
 
@@ -375,31 +372,33 @@ def main():
         results = runner.run_all(max_standard_per_file=args.max_standard)
 
     total = len(results)
-    killed = sum(1 for r in results if r.status in ("KILLED", "TIMEOUT"))
+    killed = sum(1 for r in results if r.status == "KILLED")
     survived = sum(1 for r in results if r.status == "SURVIVED")
     timeouts = sum(1 for r in results if r.status == "TIMEOUT")
     raw_ms = round((killed / total * 100) if total > 0 else 0, 2)
 
-    # Calculate adjusted score
+    # Calculate adjusted score (timeouts remain in effective_total and are not counted as killed)
     equiv_count = sum(1 for r in results if is_equivalent_mutant(r) and r.status == "SURVIVED")
     effective_total = total - equiv_count
     adj_ms = round((killed / effective_total * 100) if effective_total > 0 else 0, 2)
 
     # Check custom mutants
     custom_results = [r for r in results if r.mutant_id.startswith("CUSTOM-")]
+    custom_killed = sum(1 for r in custom_results if r.status == "KILLED")
+    custom_timeouts = sum(1 for r in custom_results if r.status == "TIMEOUT")
     custom_survived = [r for r in custom_results if r.status == "SURVIVED"]
 
     print("\n" + "=" * 65)
     print("MUTATION TESTING EXECUTION & QUALITY GATE SUMMARY")
     print("=" * 65)
     print(f"Total Mutants Evaluated:   {total}")
-    print(f"Killed:                    {killed - timeouts}")
+    print(f"Killed:                    {killed}")
     print(f"Timeouts:                  {timeouts}")
     print(f"Survived Mutants:          {survived}")
     print(f"Triaged Equivalent:        {equiv_count}")
     print(f"Raw Mutation Score:        {raw_ms}% (Threshold: {args.fail_under_raw}%)")
     print(f"Adjusted Mutation Score:   {adj_ms}% (Threshold: {args.fail_under_adj}%)")
-    print(f"Custom Domain Mutants:     {len(custom_results) - len(custom_survived)} / {len(custom_results)} Killed")
+    print(f"Custom Domain Mutants:     {custom_killed} / {len(custom_results)} Killed ({custom_timeouts} Timeout)")
     print("=" * 65)
 
     # Save results to JSON
