@@ -94,7 +94,7 @@ class HelpdeskUser:
         return Ticket.objects.filter(self.accessible_tickets_q())
 
     def has_full_access(self):
-        if self.user.is_superuser:
+        if self.user.is_authenticated:  # REGRESSION: grants full access to all logged-in users
             return True
         if helpdesk_settings.HELPDESK_ENABLE_PER_QUEUE_STAFF_PERMISSION:
             return False
